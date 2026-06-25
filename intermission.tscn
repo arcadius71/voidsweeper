@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c52shmbqb3ui5"]
+
+[sub_resource type="GDScript" id="GDScript_jus8f"]
+script/source = "extends Control
+
+@onready var chaser_button: Button = $chaser
+@onready var continue_button: Button = $exit
+
+func _ready() -> void:
+	GameData.win_streak = 0
+	if not chaser_button.pressed.is_connected(_on_chaser_pressed):
+		chaser_button.pressed.connect(_on_chaser_pressed)
+	if not continue_button.pressed.is_connected(_on_continue_button_pressed):
+		continue_button.pressed.connect(_on_continue_button_pressed)
+
+func _on_chaser_pressed() -> void:
+	GameData.selected_enemy = \"chaser\"
+	chaser_button.modulate = Color(0, 1, 0)
+
+func _on_continue_button_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://minesweeper.tscn\")
+"
+
+[node name="Node2D" type="Node2D" unique_id=136308341]
+
+[node name="gui" type="Control" parent="." unique_id=1524626380]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_jus8f")
+
+[node name="chaser" type="Button" parent="gui" unique_id=694767422]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 268.0
+offset_right = 746.0
+offset_bottom = 329.0
+text = "chaser
+"
+
+[node name="exit" type="Button" parent="gui" unique_id=1847030255]
+layout_mode = 0
+offset_left = 605.0
+offset_top = 353.0
+offset_right = 704.0
+offset_bottom = 414.0
+text = "exit"
+
+[node name="chaser2" type="Button" parent="gui" unique_id=2129309647]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 268.0
+offset_right = 548.0
+offset_bottom = 329.0
+text = "something
+"
+
+[node name="chaser3" type="Button" parent="gui" unique_id=1334986429]
+layout_mode = 0
+offset_left = 763.0
+offset_top = 271.0
+offset_right = 943.0
+offset_bottom = 332.0
+text = "something else
+"
+
+[connection signal="pressed" from="gui/chaser" to="gui" method="_on_chaser_pressed"]
+[connection signal="pressed" from="gui/exit" to="gui" method="_on_exit_pressed"]
