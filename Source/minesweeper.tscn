@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://pk0en3c7pwui"]
 
 [ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="1_o5st7"]
-[ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://asdkj.jpg" id="2_sxvcx"]
-[ext_resource type="Script" uid="uid://bng1nyt2o3t8h" path="res://minesweeper.gd" id="2_xrf8k"]
+[ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://Assets/Images/asdkj.jpg" id="2_sxvcx"]
+[ext_resource type="Script" uid="uid://bng1nyt2o3t8h" path="res://Source/Scripts/minesweeper.gd" id="2_xrf8k"]
 [ext_resource type="Texture2D" uid="uid://cihx8ogt1qrmf" path="res://icon.svg" id="3_h640s"]
-[ext_resource type="AudioStream" uid="uid://bqciu4ek5410j" path="res://flag.wav" id="3_nlm7j"]
-[ext_resource type="AudioStream" uid="uid://56oxycwtxw50" path="res://reveal.wav" id="3_xrf8k"]
-[ext_resource type="AudioStream" uid="uid://by6powk40f65n" path="res://explosion.wav" id="6_kjjcx"]
-[ext_resource type="AudioStream" uid="uid://dgisuer44byc7" path="res://win.wav" id="8_sxvcx"]
+[ext_resource type="AudioStream" uid="uid://bqciu4ek5410j" path="res://Assets/Audio/flag.wav" id="3_nlm7j"]
+[ext_resource type="AudioStream" uid="uid://56oxycwtxw50" path="res://Assets/Audio/reveal.wav" id="3_xrf8k"]
+[ext_resource type="AudioStream" uid="uid://by6powk40f65n" path="res://Assets/Audio/explosion.wav" id="6_kjjcx"]
+[ext_resource type="AudioStream" uid="uid://dgisuer44byc7" path="res://Assets/Audio/win.wav" id="8_sxvcx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kjjcx"]
 shader = ExtResource("1_o5st7")
@@ -63,11 +63,13 @@ offset_bottom = 720.0
 color = Color(0.34509805, 1, 0.43529412, 0)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=884063565]
+z_index = -2
 material = SubResource("ShaderMaterial_kjjcx")
 offset_right = 1280.0
 offset_bottom = 720.0
 
 [node name="big sweep" type="TileMapLayer" parent="." unique_id=1558490521]
+z_index = -1
 scale = Vector2(4, 4)
 tile_set = SubResource("TileSet_o5st7")
 script = ExtResource("2_xrf8k")

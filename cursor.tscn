@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://cu8wlxrt6m60f"]
-
-[ext_resource type="Script" uid="uid://cog8pq4t0til4" path="res://cursor.gd" id="1_fsq4c"]
-
-[node name="CanvasLayer" type="CanvasLayer" unique_id=639035623]
-
-[node name="Node2D" type="Node2D" parent="." unique_id=938932160]
-script = ExtResource("1_fsq4c")

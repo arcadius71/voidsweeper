@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://2dawdv7s4hvi"]
+
+[ext_resource type="Script" uid="uid://b6flxrhngqdjk" path="res://Source/Scripts/main_menu.gd" id="1_pshii"]
+[ext_resource type="Shader" uid="uid://nhdmeepg25em" path="res://shaders/outline.gdshader" id="2_ljrqp"]
+[ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://Assets/Images/asdkj.jpg" id="3_7gvkx"]
+[ext_resource type="Texture2D" uid="uid://dwyrvco4f4l4g" path="res://Assets/Images/thelogso.png" id="4_84wvw"]
+[ext_resource type="Texture2D" uid="uid://htgabjnwj3ns" path="res://Assets/Images/Textless.png" id="5_mkbft"]
+[ext_resource type="Texture2D" uid="uid://dm8pslkmyfogb" path="res://Assets/Images/TextNoGrad.png" id="6_sf432"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jix8l"]
+shader = ExtResource("2_ljrqp")
+shader_parameter/maxLineWidth = 10.0
+shader_parameter/minLineWidth = 6.50000030875
+shader_parameter/speed = 2.000000095
+shader_parameter/blockSize = 20.0
+shader_parameter/scrollingTexture = ExtResource("3_7gvkx")
+shader_parameter/textureScale = Vector2(2, 2)
+shader_parameter/angle = 90.000004275
+shader_parameter/textureSpeed = 0.05000047737500068
+shader_parameter/tolerance = 0.0
+
+[node name="main menu" type="Node2D" unique_id=2075711906]
+script = ExtResource("1_pshii")
+
+[node name="button manager" type="Control" parent="." unique_id=415535578]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="button manager" unique_id=1946672652]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 80.0
+offset_right = 260.0
+offset_bottom = -280.0
+grow_vertical = 2
+rotation = -6.2831855
+scale = Vector2(2, 2)
+alignment = 1
+
+[node name="Thelogso" type="Sprite2D" parent="button manager" unique_id=2074952165]
+z_index = -1
+material = SubResource("ShaderMaterial_jix8l")
+position = Vector2(640, 130)
+scale = Vector2(2, 2)
+texture = ExtResource("4_84wvw")
+
+[node name="Buttons" type="Control" parent="button manager" unique_id=852109982]
+z_index = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Options" type="Button" parent="button manager/Buttons" unique_id=134052302]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 580.0
+offset_right = 826.0
+offset_bottom = 626.0
+text = "
+"
+
+[node name="Bestiary" type="Button" parent="button manager/Buttons" unique_id=1551639928]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 398.0
+offset_right = 826.0
+offset_bottom = 429.0
+text = "
+"
+
+[node name="Exit" type="Button" parent="button manager/Buttons" unique_id=444462009]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 435.0
+offset_right = 826.0
+offset_bottom = 466.0
+text = "
+"
+
+[node name="Continue" type="Button" parent="button manager/Buttons" unique_id=843008644]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 348.0
+offset_right = 826.0
+offset_bottom = 379.0
+text = "
+"
+
+[node name="NewGame" type="Button" parent="button manager/Buttons" unique_id=435401000]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 454.0
+offset_top = 312.0
+offset_right = 826.0
+offset_bottom = 343.0
+text = "
+"
+
+[node name="ButtonsFrame" type="Sprite2D" parent="button manager" unique_id=50136545]
+z_index = -1
+position = Vector2(640, 720)
+scale = Vector2(0.9, 0.85)
+texture = ExtResource("5_mkbft")
+offset = Vector2(0, -245)
+
+[node name="ButtonsVisual" type="Sprite2D" parent="button manager/ButtonsFrame" unique_id=14365714]
+texture = ExtResource("6_sf432")
+offset = Vector2(0, -245)
+hframes = 2
+
+[connection signal="pressed" from="button manager/Buttons/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="button manager/Buttons/Bestiary" to="." method="_on_bestiary_pressed"]
+[connection signal="pressed" from="button manager/Buttons/Exit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="button manager/Buttons/Continue" to="." method="_on_Continue_pressed"]
+[connection signal="pressed" from="button manager/Buttons/NewGame" to="." method="_on_start_pressed"]

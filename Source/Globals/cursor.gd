@@ -5,7 +5,7 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var mouse := get_local_mouse_position()
-	draw_circle(mouse, 10, Color.WHITE)
+	draw_circle(mouse, 8, Color.WHITE)
 	draw_circle(mouse, 6, Color.BLACK)
 
 func _process(_delta: float) -> void:

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bqciu4ek5410j"
-path="res://.godot/imported/flag.wav-526d79c7d2946f1a1ae48cb126e1dc50.sample"
+path="res://.godot/imported/flag.wav-b3b3b0779180f42c97d184562cc3c1f5.sample"
 
 [deps]
 
-source_file="res://flag.wav"
-dest_files=["res://.godot/imported/flag.wav-526d79c7d2946f1a1ae48cb126e1dc50.sample"]
+source_file="res://Assets/Audio/flag.wav"
+dest_files=["res://.godot/imported/flag.wav-b3b3b0779180f42c97d184562cc3c1f5.sample"]
 
 [params]
 

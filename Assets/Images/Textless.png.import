@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6vvm0vgm7nfl"
-path="res://.godot/imported/noise.jpg-befed53951c7bf70b0138ea553165fed.ctex"
+uid="uid://htgabjnwj3ns"
+path="res://.godot/imported/Textless.png-af132a2d72584d6a77232561947e3b15.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://noise.jpg"
-dest_files=["res://.godot/imported/noise.jpg-befed53951c7bf70b0138ea553165fed.ctex"]
+source_file="res://Assets/Images/Textless.png"
+dest_files=["res://.godot/imported/Textless.png-af132a2d72584d6a77232561947e3b15.ctex"]
 
 [params]
 

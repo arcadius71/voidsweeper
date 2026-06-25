@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://82w767wdgab3"
-path="res://.godot/imported/asdkj.jpg-49ae0d0b3d87fbd7fd2daf46763bcd08.ctex"
+uid="uid://dm8pslkmyfogb"
+path="res://.godot/imported/TextNoGrad.png-d26938d40cdfe980a296bea85036cc56.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asdkj.jpg"
-dest_files=["res://.godot/imported/asdkj.jpg-49ae0d0b3d87fbd7fd2daf46763bcd08.ctex"]
+source_file="res://Assets/Images/TextNoGrad.png"
+dest_files=["res://.godot/imported/TextNoGrad.png-d26938d40cdfe980a296bea85036cc56.ctex"]
 
 [params]
 
