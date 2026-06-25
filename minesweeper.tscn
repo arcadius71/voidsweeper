@@ -1,21 +1,19 @@
 [gd_scene format=3 uid="uid://pk0en3c7pwui"]
 
 [ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="1_o5st7"]
-[ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://noise.jpg" id="2_m1acp"]
+[ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://asdkj.jpg" id="2_sxvcx"]
 [ext_resource type="Script" uid="uid://bng1nyt2o3t8h" path="res://minesweeper.gd" id="2_xrf8k"]
+[ext_resource type="Texture2D" uid="uid://cihx8ogt1qrmf" path="res://icon.svg" id="3_h640s"]
 [ext_resource type="AudioStream" uid="uid://bqciu4ek5410j" path="res://flag.wav" id="3_nlm7j"]
 [ext_resource type="AudioStream" uid="uid://56oxycwtxw50" path="res://reveal.wav" id="3_xrf8k"]
 [ext_resource type="AudioStream" uid="uid://by6powk40f65n" path="res://explosion.wav" id="6_kjjcx"]
 [ext_resource type="AudioStream" uid="uid://dgisuer44byc7" path="res://win.wav" id="8_sxvcx"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gcwbd"]
-load_path = "res://.godot/imported/Tiles.png-825b95a5145508fffe81ba0fc1c92c0b.ctex"
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kjjcx"]
 shader = ExtResource("1_o5st7")
-shader_parameter/waterNoise = SubResource("CompressedTexture2D_gcwbd")
-shader_parameter/waterDistortionNoise = ExtResource("2_m1acp")
-shader_parameter/waterColor = Color(0.019607844, 0.09411765, 0.35686275, 1)
+shader_parameter/waterNoise = ExtResource("3_h640s")
+shader_parameter/waterDistortionNoise = ExtResource("2_sxvcx")
+shader_parameter/waterColor = Color(0.117, 0.27, 0.58, 1)
 shader_parameter/colorCorection = 0.35
 shader_parameter/distortionForce = 0.01
 shader_parameter/WDBrightness = 1.5
@@ -26,6 +24,9 @@ shader_parameter/tiling = Vector2(1, 1)
 shader_parameter/offSetSpeed = Vector2(0.1, 0.1)
 shader_parameter/backGroundDirX = 0.01
 shader_parameter/backGroundDirY = 0.01
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gcwbd"]
+load_path = "res://.godot/imported/Tiles.png-825b95a5145508fffe81ba0fc1c92c0b.ctex"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlm7j"]
 texture = SubResource("CompressedTexture2D_gcwbd")

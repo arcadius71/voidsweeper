@@ -374,7 +374,7 @@ func checkWin() -> void:
 
 	GameData.win_streak += 1
 
-	print("checkWin called, streak is now: ", GameData.win_streak)
+	print("win streak is: ", GameData.win_streak)
 
 func getCellIndex(cellCoords: Vector2i) -> int:
 	if cellCoords.x >= 0 and cellCoords.y >= 0:
