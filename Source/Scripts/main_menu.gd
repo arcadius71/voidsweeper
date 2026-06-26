@@ -3,7 +3,7 @@ extends Node2D
 var Saved = false
 
 func _ready() -> void:
-	$"button manager/ButtonsFrame/ButtonsVisual".frame = 0 if Saved else 1
+	$"Frame/ButtonVisual".frame = 0 if Saved else 1
 
 func _process(_delta: float) -> void:
 	pass
@@ -23,3 +23,9 @@ func _on_bestiary_pressed() -> void:
 	
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+func _on_button_hover():
+	pass
+	
+func _on_button_unhover():
+	pass

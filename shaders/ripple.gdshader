@@ -1,4 +1,3 @@
-
 shader_type canvas_item;
 
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, repeat_enable, filter_nearest;
@@ -18,36 +17,58 @@ uniform float WDSpeed : hint_range(1, 20, 0.05) = 4;
 uniform vec2 tiling = vec2(1);
 uniform vec2 offSetSpeed = vec2(.1);
 
+group_uniforms tile_variation;
+uniform bool randomTileOffset = true;
+uniform float tileOffsetAmount : hint_range(0.0, 2.0, 0.01) = 0.5;
+uniform float tileOffsetSeed : hint_range(0.0, 10.0, 0.1) = 1.7; // used when randomTileOffset = false
+uniform float tileTimeDesync : hint_range(0.0, 5.0, 0.05) = 1.0; // offsets the time phase per tile too
+
 group_uniforms BG_distortion;
 uniform float backGroundDirX : hint_range(-0.1, 0.1) = 0.01;
 uniform float backGroundDirY : hint_range(-0.1, 0.1) = 0.01;
 
 
-
+// cheap 1D hash, deterministic but looks random
+float hash11(float p) {
+	p = fract(p * 0.3141589);
+	p *= p + 33.33;
+	p *= p + p;
+	return fract(p);
+}
 
 void fragment() {
 	vec4 color = vec4(waterColor.rgb , 1);
-	
-	vec2 noiseUV = UV * tiling + offSetSpeed * TIME;
+
+	float tileIndex = floor(UV.y * tiling.y);
+
+	float tileOffset;
+	if (randomTileOffset) {
+		tileOffset = hash11(tileIndex) * tileOffsetAmount;
+	} else {
+		tileOffset = fract(tileIndex * tileOffsetSeed) * tileOffsetAmount;
+	}
+	float tileTimeOffset = tileOffset * tileTimeDesync;
+
+	vec2 noiseUV = UV * tiling + offSetSpeed * (TIME + tileTimeOffset);
+	noiseUV.x += tileOffset;
 	float noiseValue = texture(waterDistortionNoise, noiseUV).r;
 
 	vec2 waterUV = UV * tiling;
-	waterUV.x += offSetSpeed.x * TIME;
-	waterUV.y += cos(TIME * min(1., offSetSpeed.y)) * 0.01;
+	waterUV.x += offSetSpeed.x * (TIME + tileTimeOffset) + tileOffset;
+	waterUV.y += cos((TIME + tileTimeOffset) * min(1., offSetSpeed.y)) * 0.01;
 	waterUV = waterUV + noiseValue * distortionForce * WDSpeed;
 
 
 	vec4 noiseColor = texture(waterNoise, waterUV);
 	float intensity = smoothstep(WDFreq, WDSize, noiseColor.r);
 	color.rgb += intensity * vec3(WDBrightness);
-	
+
 	vec2 backGroundUV = SCREEN_UV;
 	backGroundUV.x += noiseValue * backGroundDirX;
 	backGroundUV.y += noiseValue * backGroundDirY;
 
 
-	color = mix(texture(SCREEN_TEXTURE, backGroundUV),color, 0.2);
+	color = mix(texture(SCREEN_TEXTURE, backGroundUV), color, 0.2);
 
 	COLOR = mix(color, waterColor, colorCorection);
-
 }

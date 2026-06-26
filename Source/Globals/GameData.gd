@@ -1,6 +1,19 @@
 extends Node
 
-var win_streak := 0
-var has_seen_intermission := false
+var win_streak := 0 # rounds but whatever
+var depth := 0
+var currentCells := []
+var enemies := [] # maybe needs array??? maybe table??? idfk
+var Biome := "Base"
+var pastBiomes = ["Base"]
+var gameTime := 0
 
-var selected_enemy := "chaser"
+
+func resetData():
+	win_streak = 0 # rounds but whatever
+	depth = 0
+	currentCells = []
+	enemies = [] # maybe needs array??? maybe table??? idfk
+	Biome = "Base"
+	pastBiomes = ["Base"]
+	gameTime = 0

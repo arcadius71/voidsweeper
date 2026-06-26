@@ -1,9 +1,14 @@
 extends TileMapLayer
+@warning_ignore_start("integer_division")
 
-const CELL_ROWS := 5
-const CELL_COLUMNS := 5
+var CELL_ROWS := 5
+var CELL_COLUMNS := 5
 var MINE_COUNT := 3
 
+var curChapt := 0
+var depthtext = "-"
+
+var boardCenter: Vector2
 var cells: Array[int]
 var surroundingCells: Array[int]
 var offsetCoords: Vector2i
@@ -18,10 +23,20 @@ var basePosition := Vector2.ZERO
 @onready var flashRect: ColorRect = $"../CanvasLayer/FlashRect"
 @onready var flashRect2: ColorRect = $"../CanvasLayer/FlashRect2"
 
+@onready var UInode = $"../UI"
+@onready var depth_label: RichTextLabel = UInode.get_node("depth")
+@onready var time_label: RichTextLabel = UInode.get_node("timer")
+
 func _ready() -> void:
-	MINE_COUNT = randi_range(1, 3)
+	print(GameData.win_streak)
+	MINE_COUNT = randi_range(1,3)
+
 	setUpBoard()
 	repositionBoard()
+	
+	var tween := create_tween()
+	tween.tween_property(self, "modulate:a", 1, .5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.play()
 
 func repositionBoard() -> void:
 	var viewport_size := get_viewport_rect().size
@@ -32,12 +47,12 @@ func repositionBoard() -> void:
 	position.y = (viewport_size.y - board_height) / 2.0
 
 	basePosition = position
-
+	boardCenter = position + Vector2(board_width, board_height) / 2.
+	depth_label.text = "Depth: " + str(GameData.depth)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_SIZE_CHANGED:
 		repositionBoard()
-
 
 func shakeScreen() -> void:
 	var tween := create_tween()
@@ -52,7 +67,6 @@ func shakeScreen() -> void:
 
 	tween.tween_property(self, "position", basePosition, 0.03)
 
-
 func deathShake() -> void:
 	var tween := create_tween()
 
@@ -64,13 +78,11 @@ func deathShake() -> void:
 	tween.tween_property(self, "position", basePosition + Vector2(3, 0), 0.05)
 	tween.tween_property(self, "position", basePosition, 0.05)
 
-
 func flashScreen() -> void:
 	flashRect.color = Color(1, 0, 0, 0.5)
 
 	var tween := create_tween()
 	tween.tween_property(flashRect, "color", Color(1, 0, 0, 0.0), 1.0)
-
 
 func flashWin() -> void:
 	flashRect2.color = Color(0, 1, 0, 0.5)
@@ -78,42 +90,123 @@ func flashWin() -> void:
 	var tween := create_tween()
 	tween.tween_property(flashRect2, "color", Color(0, 1, 0, 0.0), 1.0)
 
-
-func resetGame() -> void:
-	MINE_COUNT = randi_range(1, 3)
+func completeRestart():
+	MINE_COUNT = randi_range(1,3)
 
 	setUpBoard()
 	repositionBoard()
+	
+	var ret = createClone()
+	var clone = ret[0]
+	var pivot = ret[1]
+	
+	pivot.scale = Vector2(2,2)
+	
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(clone, "modulate:a", 1, .5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(pivot, "scale", Vector2(1,1), .5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.play()
+	gameOver = false
+	
+	var start_depth = GameData.depth
+	GameData.resetData()
+
+	var depth_tween := create_tween()
+	depth_tween.tween_method(func(value: int):
+		GameData.depth = value
+		depth_label.text = "Depth: %d" % value
+	, start_depth, 0, 1.3).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUAD)
+	
+	await get_tree().create_timer(.5).timeout
+	pivot.queue_free()
+	clone.queue_free()
+	modulate.a = 1
+	await get_tree().create_timer(.8).timeout
+
+func resetGame() -> void:
+	var Round = GameData.win_streak
+	MINE_COUNT = randi_range(clamp(Round / 3,1,999), clamp(Round / 1.3,2,999))
+	
+	var chapt = floori(Round/5)
+	
+	modulate.a = 1
+
+	var depth_gain = randi_range(18, 22)
+	var start_depth = GameData.depth
+	var end_depth = start_depth + depth_gain
+	
+	if chapt != curChapt:
+		curChapt = chapt
+		end_depth = chapt * 200
+
+	var depth_tween := create_tween()
+	depth_tween.tween_method(func(value: int):
+		GameData.depth = value
+		depth_label.text = "Depth: %d" % value
+	, start_depth, end_depth, 1.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+
+	CELL_ROWS = floori(Round/5) + 5
+	CELL_COLUMNS = floori(Round/5) + 5
+	setUpBoard()
+	repositionBoard()
+
+	var ret = createClone()
+	var clone = ret[0]
+	var pivot = ret[1]
+	
+	modulate.a = 0
+	scale = Vector2(4,4)
+	pivot.scale = Vector2(0,0)
+	clone.modulate.a = 0
+	clone.scale = Vector2(4,4)
+	clone.z_index = -3
+
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(clone, "modulate:a", 1, .8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(pivot, "scale", Vector2(1,1), .8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	
+	await get_tree().create_timer(.8).timeout
+	gameOver = false
+	clone.queue_free()
+	pivot.queue_free()
+	modulate.a = 1
 
 func setUpBoard() -> void:
+	clear() # remove ALL previously-set tiles, even ones outside the new board size
 	cells.clear()
 
 	minesPlaced = false
-	gameOver = false
-
+	
 	for y in range(CELL_COLUMNS):
 		for x in range(CELL_ROWS):
 			set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
 			cells.append(-1)
 
-
 func setUpMines(avoid: Vector2i) -> void:
 	cells.fill(-1)
 
-	var avoidIndex := getCellIndex(avoid)
+	var avoidIndices: Array[int] = []
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			var neighbor := avoid + Vector2i(x, y)
+			var idx := getCellIndex(neighbor)
+			if idx != -1:
+				avoidIndices.append(idx)
+
 	var placed := 0
 
 	while placed < MINE_COUNT:
 		var i := randi() % cells.size()
 
-		if i != avoidIndex and cells[i] == -1:
+		if not avoidIndices.has(i) and cells[i] == -1:
 			cells[i] = 0
 			placed += 1
 
 	minesPlaced = true
 
 	setUpNumbers()
-
 
 func setUpNumbers() -> void:
 	for y in range(CELL_COLUMNS):
@@ -131,7 +224,6 @@ func setUpNumbers() -> void:
 
 				if mineCount > 0:
 					cells[idx] = mineCount
-
 
 func _input(event: InputEvent) -> void:
 	if gameOver:
@@ -177,16 +269,13 @@ func _input(event: InputEvent) -> void:
 		elif atlas == Vector2i(1, 0):
 			set_cell(cellAtMouse, 0, Vector2i(0, 0))
 
-
 func isFlagged(cellCoords: Vector2i) -> bool:
 	return get_cell_atlas_coords(cellCoords) == Vector2i(1, 0)
-
 
 func isRevealed(cellCoords: Vector2i) -> bool:
 	var atlas := get_cell_atlas_coords(cellCoords)
 
 	return atlas != Vector2i(0, 0) and atlas != Vector2i(1, 0)
-
 
 func chordCell(cellCoords: Vector2i) -> void:
 	if gameOver:
@@ -244,7 +333,6 @@ func chordCell(cellCoords: Vector2i) -> void:
 		if revealed_any and not gameOver:
 			checkWin()
 
-
 func revealCell(cellCoords: Vector2i, shouldCheckWin := true) -> void:
 	if gameOver:
 		return
@@ -300,7 +388,7 @@ func revealCell(cellCoords: Vector2i, shouldCheckWin := true) -> void:
 
 		set_cell(current, 0, atlasCoords)
 
-		if cells[idx] == 0:
+		if cells[idx] == 0 and not gameOver:
 			triggerGameOver(current)
 			return
 
@@ -324,12 +412,25 @@ func revealCell(cellCoords: Vector2i, shouldCheckWin := true) -> void:
 	if shouldCheckWin and not gameOver:
 		checkWin()
 
+func createClone():
+	var clone = self.duplicate(DUPLICATE_USE_INSTANTIATION)
+	clone.name = "MinesweeperCLONE" + str(randi())
+	clone.z_index = -2
+	var pivot = Node2D.new()
+	pivot.position = boardCenter
+	get_parent().add_child(pivot)
+
+	pivot.add_child(clone)
+	clone.position = -Vector2(CELL_ROWS, CELL_COLUMNS) * 64.0 / 2.0
+
+	return [clone, pivot]
 
 func triggerGameOver(_hitMine: Vector2i) -> void:
 	if gameOver:
 		return
 
 	gameOver = true
+	GameData.win_streak = 0
 
 	bombSound.pitch_scale = randf_range(0.9, 1.1)
 	bombSound.play()
@@ -349,15 +450,29 @@ func triggerGameOver(_hitMine: Vector2i) -> void:
 			elif cells[idx] != 0 and isFlagged(coord):
 				set_cell(coord, 0, Vector2i(0, 3))
 
-	await get_tree().create_timer(1.0).timeout
+	var ret = createClone()
+	var clone = ret[0]
+	var pivot = ret[1]
 
-	resetGame()
-
+	modulate.a = 0
+	clone.modulate.a = 1
+	
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(clone, "modulate:a", 0, .8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(pivot, "scale", Vector2(0,0), .8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tween.play()
+	
+	await get_tree().create_timer(.6).timeout
+	completeRestart()
+	await get_tree().create_timer(.2).timeout
+	clone.queue_free()
+	pivot.queue_free()
 
 func checkWin() -> void:
 	if gameOver:
 		return
-
+	print(CELL_COLUMNS, CELL_ROWS)
 	for y in range(CELL_COLUMNS):
 		for x in range(CELL_ROWS):
 			var coord := Vector2i(x, y)
@@ -373,8 +488,27 @@ func checkWin() -> void:
 	winSound.play()
 
 	GameData.win_streak += 1
-
-	print("win streak is: ", GameData.win_streak)
+	
+	var ret = createClone()
+	var clone = ret[0]
+	var pivot = ret[1]
+	
+	modulate.a = 0
+	scale = Vector2(0,0)
+	
+	clone.modulate.a = 1
+	
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(clone, "modulate:a", 0, .5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(pivot, "scale", Vector2(12,12), .7).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tween.play()
+	
+	await get_tree().create_timer(.5).timeout
+	resetGame()
+	await get_tree().create_timer(.8).timeout
+	clone.queue_free()
+	pivot.queue_free()
 
 func getCellIndex(cellCoords: Vector2i) -> int:
 	if cellCoords.x >= 0 and cellCoords.y >= 0:
@@ -382,7 +516,6 @@ func getCellIndex(cellCoords: Vector2i) -> int:
 			return cellCoords.y * CELL_ROWS + cellCoords.x
 
 	return -1
-
 
 func getSurroundingCells(cellCoords: Vector2i) -> Array[int]:
 	surroundingCells = []
@@ -398,3 +531,9 @@ func getSurroundingCells(cellCoords: Vector2i) -> Array[int]:
 				surroundingCells.append(-1)
 
 	return surroundingCells
+
+
+func _on_timer_timeout() -> void:
+	GameData.gameTime += 1
+	var time = GameData.gameTime
+	time_label.text = "%01d:%02d" % [int(time / 60.0) % 60, int(time) % 60]

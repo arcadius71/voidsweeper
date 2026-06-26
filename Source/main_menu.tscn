@@ -5,118 +5,147 @@
 [ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://Assets/Images/asdkj.jpg" id="3_7gvkx"]
 [ext_resource type="Texture2D" uid="uid://dwyrvco4f4l4g" path="res://Assets/Images/thelogso.png" id="4_84wvw"]
 [ext_resource type="Texture2D" uid="uid://htgabjnwj3ns" path="res://Assets/Images/Textless.png" id="5_mkbft"]
+[ext_resource type="Script" uid="uid://buiatgtlus7xr" path="res://Source/MoveFromCursor.gd" id="5_sf432"]
 [ext_resource type="Texture2D" uid="uid://dm8pslkmyfogb" path="res://Assets/Images/TextNoGrad.png" id="6_sf432"]
+[ext_resource type="Texture2D" uid="uid://dgamrcj6tw12b" path="res://Assets/Images/SelectionBox.png" id="7_ljrqp"]
+[ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="8_84wvw"]
+[ext_resource type="Texture2D" uid="uid://cihx8ogt1qrmf" path="res://icon.svg" id="9_mkbft"]
+[ext_resource type="Texture2D" uid="uid://dmbkjmh2g4ypf" path="res://Assets/Images/BoxVignette.png" id="10_mkbft"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jix8l"]
 shader = ExtResource("2_ljrqp")
 shader_parameter/maxLineWidth = 10.0
 shader_parameter/minLineWidth = 6.50000030875
-shader_parameter/speed = 2.000000095
-shader_parameter/blockSize = 20.0
+shader_parameter/speed = 0.0
+shader_parameter/blockSize = 13.0000006175
 shader_parameter/scrollingTexture = ExtResource("3_7gvkx")
 shader_parameter/textureScale = Vector2(2, 2)
 shader_parameter/angle = 90.000004275
 shader_parameter/textureSpeed = 0.05000047737500068
 shader_parameter/tolerance = 0.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sf432"]
+shader = ExtResource("8_84wvw")
+shader_parameter/waterNoise = ExtResource("9_mkbft")
+shader_parameter/waterDistortionNoise = ExtResource("3_7gvkx")
+shader_parameter/waterColor = Color(0.117, 0.27, 0.58, 1)
+shader_parameter/colorCorection = 0.0499999988824
+shader_parameter/distortionForce = 0.0400000019
+shader_parameter/WDBrightness = 0.05000000074506
+shader_parameter/WDFreq = 0.35000000521540997
+shader_parameter/WDSize = 0.70000002533198
+shader_parameter/WDSpeed = 9.2500001229349
+shader_parameter/tiling = Vector2(6, 6)
+shader_parameter/offSetSpeed = Vector2(0.4, 0.3)
+shader_parameter/randomTileOffset = false
+shader_parameter/tileOffsetAmount = 2.0
+shader_parameter/tileOffsetSeed = 10.0
+shader_parameter/tileTimeDesync = 5.0
+shader_parameter/backGroundDirX = 0.01500000397237999
+shader_parameter/backGroundDirY = 3.259879990946679e-09
+
 [node name="main menu" type="Node2D" unique_id=2075711906]
 script = ExtResource("1_pshii")
 
-[node name="button manager" type="Control" parent="." unique_id=415535578]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="button manager" unique_id=1946672652]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_top = 80.0
-offset_right = 260.0
-offset_bottom = -280.0
-grow_vertical = 2
-rotation = -6.2831855
-scale = Vector2(2, 2)
-alignment = 1
-
-[node name="Thelogso" type="Sprite2D" parent="button manager" unique_id=2074952165]
+[node name="Thelogso" type="Sprite2D" parent="." unique_id=2074952165]
 z_index = -1
 material = SubResource("ShaderMaterial_jix8l")
-position = Vector2(640, 130)
+position = Vector2(991, 281)
 scale = Vector2(2, 2)
 texture = ExtResource("4_84wvw")
+script = ExtResource("5_sf432")
 
-[node name="Buttons" type="Control" parent="button manager" unique_id=852109982]
-z_index = 1
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Options" type="Button" parent="button manager/Buttons" unique_id=134052302]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = 454.0
-offset_top = 580.0
-offset_right = 826.0
-offset_bottom = 626.0
-text = "
-"
-
-[node name="Bestiary" type="Button" parent="button manager/Buttons" unique_id=1551639928]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = 454.0
-offset_top = 398.0
-offset_right = 826.0
-offset_bottom = 429.0
-text = "
-"
-
-[node name="Exit" type="Button" parent="button manager/Buttons" unique_id=444462009]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = 454.0
-offset_top = 435.0
-offset_right = 826.0
-offset_bottom = 466.0
-text = "
-"
-
-[node name="Continue" type="Button" parent="button manager/Buttons" unique_id=843008644]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = 454.0
-offset_top = 348.0
-offset_right = 826.0
-offset_bottom = 379.0
-text = "
-"
-
-[node name="NewGame" type="Button" parent="button manager/Buttons" unique_id=435401000]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = 454.0
-offset_top = 312.0
-offset_right = 826.0
-offset_bottom = 343.0
-text = "
-"
-
-[node name="ButtonsFrame" type="Sprite2D" parent="button manager" unique_id=50136545]
-z_index = -1
-position = Vector2(640, 720)
+[node name="Frame" type="TextureRect" parent="." unique_id=1577878482]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 783.0
+offset_top = 660.99994
+offset_right = 1197.0
+offset_bottom = 1154.0
+grow_horizontal = 2
+grow_vertical = 0
 scale = Vector2(0.9, 0.85)
 texture = ExtResource("5_mkbft")
-offset = Vector2(0, -245)
 
-[node name="ButtonsVisual" type="Sprite2D" parent="button manager/ButtonsFrame" unique_id=14365714]
+[node name="Options" type="Button" parent="Frame" unique_id=134052302]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 336.4706
+offset_right = 414.036
+offset_bottom = 371.4706
+text = "
+"
+
+[node name="Bestiary" type="Button" parent="Frame" unique_id=1551639928]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 111.76474
+offset_right = 414.036
+offset_bottom = 146.76474
+text = "
+"
+
+[node name="Exit" type="Button" parent="Frame" unique_id=444462009]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 155.29416
+offset_right = 414.036
+offset_bottom = 190.29416
+text = "
+"
+
+[node name="Continue" type="Button" parent="Frame" unique_id=843008644]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 52.941254
+offset_right = 414.036
+offset_bottom = 87.94125
+text = "
+"
+
+[node name="NewGame" type="Button" parent="Frame" unique_id=435401000]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 10.58829
+offset_right = 414.036
+offset_bottom = 45.58829
+text = "
+"
+
+[node name="ButtonVisual" type="Sprite2D" parent="Frame" unique_id=14365714]
+position = Vector2(207, 490.32367)
 texture = ExtResource("6_sf432")
 offset = Vector2(0, -245)
 hframes = 2
 
-[connection signal="pressed" from="button manager/Buttons/Options" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="button manager/Buttons/Bestiary" to="." method="_on_bestiary_pressed"]
-[connection signal="pressed" from="button manager/Buttons/Exit" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="button manager/Buttons/Continue" to="." method="_on_Continue_pressed"]
-[connection signal="pressed" from="button manager/Buttons/NewGame" to="." method="_on_start_pressed"]
+[node name="Selection" type="TextureRect" parent="Frame" unique_id=2028953581]
+layout_mode = 0
+offset_top = 111.765
+offset_right = 408.0
+offset_bottom = 146.765
+texture = ExtResource("7_ljrqp")
+expand_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=223868707]
+z_index = 3
+material = SubResource("ShaderMaterial_sf432")
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(2, 2)
+pivot_offset = Vector2(960, 540)
+mouse_filter = 2
+
+[node name="Vignette" type="Sprite2D" parent="." unique_id=394560205]
+modulate = Color(1, 1, 1, 0.39215687)
+position = Vector2(960, 540)
+scale = Vector2(1.25, 0.95)
+texture = ExtResource("10_mkbft")
+
+[connection signal="pressed" from="Frame/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Frame/Bestiary" to="." method="_on_bestiary_pressed"]
+[connection signal="pressed" from="Frame/Exit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Frame/Continue" to="." method="_on_Continue_pressed"]
+[connection signal="pressed" from="Frame/NewGame" to="." method="_on_start_pressed"]
