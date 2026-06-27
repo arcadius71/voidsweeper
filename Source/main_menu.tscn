@@ -11,6 +11,7 @@
 [ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="8_84wvw"]
 [ext_resource type="Texture2D" uid="uid://cihx8ogt1qrmf" path="res://icon.svg" id="9_mkbft"]
 [ext_resource type="Texture2D" uid="uid://dmbkjmh2g4ypf" path="res://Assets/Images/BoxVignette.png" id="10_mkbft"]
+[ext_resource type="AudioStream" uid="uid://cd7sj02fbi25i" path="res://Assets/Audio/espial.mp3" id="12_4ebq3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jix8l"]
 shader = ExtResource("2_ljrqp")
@@ -143,6 +144,10 @@ modulate = Color(1, 1, 1, 0.39215687)
 position = Vector2(960, 540)
 scale = Vector2(1.25, 0.95)
 texture = ExtResource("10_mkbft")
+
+[node name="Espial" type="AudioStreamPlayer" parent="." unique_id=526285876]
+stream = ExtResource("12_4ebq3")
+autoplay = true
 
 [connection signal="pressed" from="Frame/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Frame/Bestiary" to="." method="_on_bestiary_pressed"]
