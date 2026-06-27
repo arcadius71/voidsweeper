@@ -1,0 +1,14 @@
+Sprite2D
+CollisionShape2D
+StaticBody2D
+AnimationPlayer
+Button
+CanvasModulate
+CanvasLayer
+Timer
+TextureRect
+HBoxContainer
+RichTextLabel
+Control
+Container
+TextureButton

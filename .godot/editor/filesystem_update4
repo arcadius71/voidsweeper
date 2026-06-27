@@ -1,0 +1,5 @@
+res://Source/minesweeper.tscn
+res://shaders/textimation.gdshader
+res://Source/Scripts/GAME.gd
+res://Source/Enemies/GreatWhite.tscn
+res://Source/Scripts/ENEMY_GreatWhite.gd

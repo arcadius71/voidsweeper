@@ -212,6 +212,5 @@ autostart = true
 script = ExtResource("14_vso7h")
 
 [node name="StaticBody2D" parent="." unique_id=1731967057 instance=ExtResource("15_kxm63")]
-visible = false
 
 [connection signal="timeout" from="Timer" to="big sweep" method="_on_timer_timeout"]
