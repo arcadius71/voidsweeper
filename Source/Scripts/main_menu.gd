@@ -1,18 +1,22 @@
 extends Node2D
 
-var Saved = false
+@onready var Saved = GameData.gameRound > 0
 
 func _ready() -> void:
 	$"Frame/ButtonVisual".frame = 0 if Saved else 1
+	GameData.saveData()
 
 func _process(_delta: float) -> void:
 	pass
 
 func _on_start_pressed() -> void:
+	GameData.resetData()
+	GameData.fromcontinue = false
 	get_tree().change_scene_to_file("res://Source/minesweeper.tscn")
 
 func _on_Continue_pressed():
 	if Saved:
+		GameData.fromcontinue = true
 		get_tree().change_scene_to_file("res://Source/minesweeper.tscn")
 
 func _on_options_pressed() -> void:

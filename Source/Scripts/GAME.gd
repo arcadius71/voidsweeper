@@ -6,12 +6,14 @@ var CELL_COLUMNS := 5
 var MINE_COUNT := 3
 
 var curChapt := 0
+var lastround := 0
+var quickstreak := 0
 
 var boardCenter: Vector2
-var cells: Array[int]
+var cells = GameData.currentCells
 var surroundingCells: Array[int]
 var offsetCoords: Vector2i
-var minesPlaced := false
+var minesPlaced = GameData.minesPlaced
 var gameOver := false
 var basePosition := Vector2.ZERO
 
@@ -27,15 +29,73 @@ var basePosition := Vector2.ZERO
 @onready var time_label: RichTextLabel = UInode.get_node("timer")
 
 func _ready() -> void:
-	print(GameData.win_streak)
-	MINE_COUNT = randi_range(1,3)
+	if GameData.gameRound > 0 and not cells.is_empty():
+		curChapt = floori(GameData.gameRound / 5)
+		CELL_ROWS = curChapt + 5
+		CELL_COLUMNS = curChapt + 5
 
-	setUpBoard()
+		loadBoardFromSave()
+	else:
+		MINE_COUNT = randi_range(1, 3)
+
+		setUpBoard()
 	repositionBoard()
-	
+		
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 1, .5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tween.play()
+
+func loadBoardFromSave() -> void:
+	clear()
+
+	minesPlaced = GameData.minesPlaced
+
+	var expectedSize := CELL_ROWS * CELL_COLUMNS
+	while GameData.revealedCells.size() < expectedSize:
+		GameData.revealedCells.append(false)
+	while GameData.flaggedCells.size() < expectedSize:
+		GameData.flaggedCells.append(false)
+
+	for y in range(CELL_COLUMNS):
+		for x in range(CELL_ROWS):
+			var coord := Vector2i(x, y)
+			var idx := getCellIndex(coord)
+
+			if idx == -1 or idx >= cells.size():
+				set_cell(coord, 0, Vector2i(0, 0))
+				continue
+
+			if GameData.flaggedCells[idx]:
+				set_cell(coord, 0, Vector2i(1, 0))
+			elif GameData.revealedCells[idx]:
+				set_cell(coord, 0, atlasForValue(cells[idx]))
+			else:
+				set_cell(coord, 0, Vector2i(0, 0))
+
+func atlasForValue(value: int) -> Vector2i:
+	match value:
+		-1:
+			return Vector2i(3, 0)
+		0:
+			return Vector2i(2, 0)
+		1:
+			return Vector2i(0, 1)
+		2:
+			return Vector2i(1, 1)
+		3:
+			return Vector2i(2, 1)
+		4:
+			return Vector2i(3, 1)
+		5:
+			return Vector2i(0, 2)
+		6:
+			return Vector2i(1, 2)
+		7:
+			return Vector2i(2, 2)
+		8:
+			return Vector2i(3, 2)
+		_:
+			return Vector2i(0, 0)
 
 func repositionBoard() -> void:
 	var viewport_size := get_viewport_rect().size
@@ -90,10 +150,18 @@ func flashWin() -> void:
 	tween.tween_property(flashRect2, "color", Color(0, 1, 0, 0.0), 1.0)
 
 func completeRestart():
-	MINE_COUNT = randi_range(1,3)
+	var start_depth = GameData.depth
 
+	GameData.resetData()
+ 
+	curChapt = 0
+	CELL_ROWS = 5
+	CELL_COLUMNS = 5
+	MINE_COUNT = randi_range(1,3)
+ 
 	setUpBoard()
 	repositionBoard()
+	GameData.saveData()
 	
 	var ret = createClone()
 	var clone = ret[0]
@@ -107,11 +175,7 @@ func completeRestart():
 	tween.tween_property(pivot, "scale", Vector2(1,1), .5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tween.play()
 	gameOver = false
-	
-	var start_depth = GameData.depth
-	GameData.resetData()
-
-	GameData.depth = 0
+ 
 	var depth_tween := create_tween()
 	depth_tween.tween_method(func(value: int):
 		depth_label.text = "Depth: %d" % value
@@ -125,10 +189,11 @@ func completeRestart():
 	depth_label.text = "Depth: 0"
 
 func resetGame() -> void:
-	var Round = GameData.win_streak
+	var Round = GameData.gameRound
 	MINE_COUNT = randi_range(clamp(Round / 3,1,999), clamp(Round / 1.3,2,999))
 	
 	var chapt = floori(Round/5)
+	
 	
 	modulate.a = 1
 
@@ -136,7 +201,7 @@ func resetGame() -> void:
 	var start_depth = GameData.depth
 	var end_depth = start_depth + depth_gain
 	
-	if chapt != curChapt:
+	if chapt != curChapt and not GameData.fromcontinue:
 		curChapt = chapt
 		end_depth = chapt * 200
 
@@ -150,6 +215,7 @@ func resetGame() -> void:
 	CELL_COLUMNS = floori(Round/5) + 5
 	setUpBoard()
 	repositionBoard()
+	GameData.saveData()
 
 	var ret = createClone()
 	var clone = ret[0]
@@ -178,13 +244,18 @@ func resetGame() -> void:
 func setUpBoard() -> void:
 	clear() # remove ALL previously-set tiles, even ones outside the new board size
 	cells.clear()
+	GameData.revealedCells.clear()
+	GameData.flaggedCells.clear()
 
 	minesPlaced = false
+	GameData.minesPlaced = false
 	
 	for y in range(CELL_COLUMNS):
 		for x in range(CELL_ROWS):
 			set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
 			cells.append(-1)
+			GameData.revealedCells.append(false)
+			GameData.flaggedCells.append(false)
 
 func setUpMines(avoid: Vector2i) -> void:
 	cells.fill(-1)
@@ -207,6 +278,7 @@ func setUpMines(avoid: Vector2i) -> void:
 			placed += 1
 
 	minesPlaced = true
+	GameData.minesPlaced = true
 
 	setUpNumbers()
 
@@ -255,8 +327,12 @@ func _input(event: InputEvent) -> void:
 
 			revealCell(cellAtMouse)
 
+		GameData.saveData()
+
 	elif event.is_action_pressed("flag"):
-		if cells[getCellIndex(cellAtMouse)] == -1:
+		var flagIdx := getCellIndex(cellAtMouse)
+
+		if flagIdx == -1 or cells[flagIdx] == -1:
 			return
 
 		flagSound.pitch_scale = randf_range(0.9, 1.1)
@@ -266,9 +342,13 @@ func _input(event: InputEvent) -> void:
 
 		if atlas == Vector2i(0, 0):
 			set_cell(cellAtMouse, 0, Vector2i(1, 0))
+			GameData.flaggedCells[flagIdx] = true
 
 		elif atlas == Vector2i(1, 0):
 			set_cell(cellAtMouse, 0, Vector2i(0, 0))
+			GameData.flaggedCells[flagIdx] = false
+
+		GameData.saveData()
 
 func isFlagged(cellCoords: Vector2i) -> bool:
 	return get_cell_atlas_coords(cellCoords) == Vector2i(1, 0)
@@ -287,7 +367,7 @@ func chordCell(cellCoords: Vector2i) -> void:
 	if cellIndex == -1:
 		return
 
-	var cellValue := cells[cellIndex]
+	var cellValue = cells[cellIndex]
 
 	if cellValue <= 0:
 		return
@@ -363,31 +443,10 @@ func revealCell(cellCoords: Vector2i, shouldCheckWin := true) -> void:
 		if isRevealed(current) or isFlagged(current):
 			continue
 
-		var atlasCoords: Vector2i
-
-		match cells[idx]:
-			-1:
-				atlasCoords = Vector2i(3, 0)
-			0:
-				atlasCoords = Vector2i(2, 0)
-			1:
-				atlasCoords = Vector2i(0, 1)
-			2:
-				atlasCoords = Vector2i(1, 1)
-			3:
-				atlasCoords = Vector2i(2, 1)
-			4:
-				atlasCoords = Vector2i(3, 1)
-			5:
-				atlasCoords = Vector2i(0, 2)
-			6:
-				atlasCoords = Vector2i(1, 2)
-			7:
-				atlasCoords = Vector2i(2, 2)
-			8:
-				atlasCoords = Vector2i(3, 2)
+		var atlasCoords: Vector2i = atlasForValue(cells[idx])
 
 		set_cell(current, 0, atlasCoords)
+		GameData.revealedCells[idx] = true
 
 		if cells[idx] == 0 and not gameOver:
 			triggerGameOver(current)
@@ -431,7 +490,7 @@ func triggerGameOver(_hitMine: Vector2i) -> void:
 		return
 
 	gameOver = true
-	GameData.win_streak = 0
+	GameData.gameRound = 0
 
 	bombSound.pitch_scale = randf_range(0.9, 1.1)
 	bombSound.play()
@@ -486,9 +545,15 @@ func checkWin() -> void:
 	flashWin()
 
 	winSound.pitch_scale = randf_range(0.9, 1.1)
+	if Time.get_ticks_msec() - lastround < (3000 + 250 * GameData.gameRound):
+		quickstreak += 1
+		winSound.pitch_scale = 1.1 + quickstreak * .05
+	else:
+		quickstreak = 0
+	lastround = Time.get_ticks_msec()
 	winSound.play()
 
-	GameData.win_streak += 1
+	GameData.gameRound += 1
 	
 	var ret = createClone()
 	var clone = ret[0]

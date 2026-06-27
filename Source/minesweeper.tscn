@@ -11,10 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://dmbkjmh2g4ypf" path="res://Assets/Images/BoxVignette.png" id="9_n1nwu"]
 [ext_resource type="PackedScene" uid="uid://ksi6cd8hruid" path="res://FakeSweeper.tscn" id="10_32ld8"]
 [ext_resource type="Shader" uid="uid://cn5ykduq2uhp1" path="res://shaders/textimation.gdshader" id="11_8dtoh"]
+[ext_resource type="Script" uid="uid://c3jmdbsq81nsw" path="res://Source/UIManager.gd" id="11_wobx0"]
 [ext_resource type="FontFile" uid="uid://dlvdd0jts0q5b" path="res://Assets/Misc/Boiled Pasta.ttf" id="12_s37xm"]
 [ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="12_vso7h"]
 [ext_resource type="Script" uid="uid://cowqy7l2yu0fj" path="res://Source/Scripts/DepthEffects.gd" id="14_vso7h"]
-[ext_resource type="PackedScene" uid="uid://dnoblxxg0waf" path="res://Source/Enemies/GreatWhite.tscn" id="15_kxm63"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kjjcx"]
 shader = ExtResource("1_o5st7")
@@ -145,6 +145,8 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("11_wobx0")
 
 [node name="depth" type="RichTextLabel" parent="UI" unique_id=1509534250]
 material = SubResource("ShaderMaterial_lml6s")
@@ -211,6 +213,5 @@ autostart = true
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=103832947]
 script = ExtResource("14_vso7h")
 
-[node name="StaticBody2D" parent="." unique_id=1731967057 instance=ExtResource("15_kxm63")]
-
+[connection signal="pressed" from="UI/Button" to="UI" method="_return_MainMenu"]
 [connection signal="timeout" from="Timer" to="big sweep" method="_on_timer_timeout"]

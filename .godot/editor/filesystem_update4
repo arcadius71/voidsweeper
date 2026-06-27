@@ -1,5 +1,9 @@
+res://Source/Scripts/GAME.gd
+res://Source/UIManager.gd
 res://Source/minesweeper.tscn
 res://shaders/textimation.gdshader
-res://Source/Scripts/GAME.gd
-res://Source/Enemies/GreatWhite.tscn
 res://Source/Scripts/ENEMY_GreatWhite.gd
+res://Source/Globals/GameData.gd
+res://Source/Scripts/main_menu.gd
+res://Source/main_menu.tscn
+res://Source/Enemies/GreatWhite.tscn
