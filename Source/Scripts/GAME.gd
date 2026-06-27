@@ -6,7 +6,6 @@ var CELL_COLUMNS := 5
 var MINE_COUNT := 3
 
 var curChapt := 0
-var depthtext = "-"
 
 var boardCenter: Vector2
 var cells: Array[int]
@@ -112,9 +111,9 @@ func completeRestart():
 	var start_depth = GameData.depth
 	GameData.resetData()
 
+	GameData.depth = 0
 	var depth_tween := create_tween()
 	depth_tween.tween_method(func(value: int):
-		GameData.depth = value
 		depth_label.text = "Depth: %d" % value
 	, start_depth, 0, 1.3).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUAD)
 	
@@ -123,6 +122,7 @@ func completeRestart():
 	clone.queue_free()
 	modulate.a = 1
 	await get_tree().create_timer(.8).timeout
+	depth_label.text = "Depth: 0"
 
 func resetGame() -> void:
 	var Round = GameData.win_streak
@@ -140,9 +140,9 @@ func resetGame() -> void:
 		curChapt = chapt
 		end_depth = chapt * 200
 
+	GameData.depth = end_depth
 	var depth_tween := create_tween()
 	depth_tween.tween_method(func(value: int):
-		GameData.depth = value
 		depth_label.text = "Depth: %d" % value
 	, start_depth, end_depth, 1.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 
@@ -172,6 +172,8 @@ func resetGame() -> void:
 	clone.queue_free()
 	pivot.queue_free()
 	modulate.a = 1
+	await get_tree().create_timer(.5).timeout
+	depth_label.text = "Depth: " + str(end_depth)
 
 func setUpBoard() -> void:
 	clear() # remove ALL previously-set tiles, even ones outside the new board size
@@ -232,14 +234,14 @@ func _input(event: InputEvent) -> void:
 	var cellAtMouse := local_to_map(get_local_mouse_position())
 
 	if event.is_action_pressed("reveal"):
-
-		if getCellIndex(cellAtMouse) == -1:
+		if isRevealed(cellAtMouse) and cells[getCellIndex(cellAtMouse)] == -1:
 			return
 
 		if isFlagged(cellAtMouse):
 			return
 
 		clickSound.pitch_scale = randf_range(0.9, 1.1)
+		clickSound.seek(0.0)
 		clickSound.play()
 
 		shakeScreen()
@@ -254,8 +256,7 @@ func _input(event: InputEvent) -> void:
 			revealCell(cellAtMouse)
 
 	elif event.is_action_pressed("flag"):
-
-		if getCellIndex(cellAtMouse) == -1:
+		if cells[getCellIndex(cellAtMouse)] == -1:
 			return
 
 		flagSound.pitch_scale = randf_range(0.9, 1.1)

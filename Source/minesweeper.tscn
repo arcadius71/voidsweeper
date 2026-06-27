@@ -13,7 +13,8 @@
 [ext_resource type="Shader" uid="uid://cn5ykduq2uhp1" path="res://shaders/textimation.gdshader" id="11_8dtoh"]
 [ext_resource type="FontFile" uid="uid://dlvdd0jts0q5b" path="res://Assets/Misc/Boiled Pasta.ttf" id="12_s37xm"]
 [ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="12_vso7h"]
-[ext_resource type="Script" uid="uid://cowqy7l2yu0fj" path="res://Source/DepthEffects.gd" id="14_vso7h"]
+[ext_resource type="Script" uid="uid://cowqy7l2yu0fj" path="res://Source/Scripts/DepthEffects.gd" id="14_vso7h"]
+[ext_resource type="PackedScene" uid="uid://dnoblxxg0waf" path="res://Source/Enemies/GreatWhite.tscn" id="15_kxm63"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kjjcx"]
 shader = ExtResource("1_o5st7")
@@ -66,6 +67,7 @@ shader_parameter/fps = 6.0
 shader_parameter/noise = ExtResource("12_vso7h")
 
 [node name="Node2D" type="Node2D" unique_id=1723676746]
+z_index = -5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1316698384]
 
@@ -75,6 +77,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(1, 0, 0.23529412, 0)
 
 [node name="FlashRect2" type="ColorRect" parent="CanvasLayer" unique_id=386326744]
@@ -83,6 +86,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.34509805, 1, 0.43529412, 0)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=884063565]
@@ -104,15 +108,27 @@ script = ExtResource("2_xrf8k")
 
 [node name="ClickSound" type="AudioStreamPlayer2D" parent="big sweep" unique_id=1402951411]
 stream = ExtResource("3_xrf8k")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
 
 [node name="FlagSound" type="AudioStreamPlayer2D" parent="big sweep" unique_id=392821570]
 stream = ExtResource("3_nlm7j")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
 
 [node name="BombSound" type="AudioStreamPlayer2D" parent="big sweep" unique_id=1412145877]
 stream = ExtResource("6_kjjcx")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
 
 [node name="WinSound" type="AudioStreamPlayer2D" parent="big sweep" unique_id=1541183901]
 stream = ExtResource("8_sxvcx")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
 
 [node name="Vignette" type="Sprite2D" parent="." unique_id=1003294584]
 modulate = Color(1, 1, 1, 0.39215687)
@@ -175,6 +191,7 @@ texture = ExtResource("3_h640s")
 stretch_mode = 2
 
 [node name="Button" type="Button" parent="UI" unique_id=207163918]
+z_index = 3
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -186,11 +203,15 @@ offset_top = -98.0
 offset_right = 39.0
 grow_horizontal = 0
 grow_vertical = 0
+text = "RETURN TO SURFACE"
 
 [node name="Timer" type="Timer" parent="." unique_id=88183784]
 autostart = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=103832947]
 script = ExtResource("14_vso7h")
+
+[node name="StaticBody2D" parent="." unique_id=1731967057 instance=ExtResource("15_kxm63")]
+visible = false
 
 [connection signal="timeout" from="Timer" to="big sweep" method="_on_timer_timeout"]

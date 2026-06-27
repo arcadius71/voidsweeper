@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://Assets/Images/asdkj.jpg" id="3_7gvkx"]
 [ext_resource type="Texture2D" uid="uid://dwyrvco4f4l4g" path="res://Assets/Images/thelogso.png" id="4_84wvw"]
 [ext_resource type="Texture2D" uid="uid://htgabjnwj3ns" path="res://Assets/Images/Textless.png" id="5_mkbft"]
-[ext_resource type="Script" uid="uid://buiatgtlus7xr" path="res://Source/MoveFromCursor.gd" id="5_sf432"]
+[ext_resource type="Script" uid="uid://buiatgtlus7xr" path="res://Source/Scripts/MoveFromCursor.gd" id="5_sf432"]
 [ext_resource type="Texture2D" uid="uid://dm8pslkmyfogb" path="res://Assets/Images/TextNoGrad.png" id="6_sf432"]
 [ext_resource type="Texture2D" uid="uid://dgamrcj6tw12b" path="res://Assets/Images/SelectionBox.png" id="7_ljrqp"]
 [ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="8_84wvw"]

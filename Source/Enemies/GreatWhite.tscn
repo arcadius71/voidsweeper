@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dnoblxxg0waf"]
+
+[ext_resource type="Texture2D" uid="uid://c50d8j81evo34" path="res://Assets/Images/greatwhiteshork.png" id="1_bd18s"]
+[ext_resource type="Script" uid="uid://crkfngwaukvuo" path="res://Source/Scripts/ENEMY_GreatWhite.gd" id="2_8d77i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lml6s"]
+size = Vector2(42, 14)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1731967057]
+script = ExtResource("2_8d77i")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2061227375]
+scale = Vector2(4, 4)
+texture = ExtResource("1_bd18s")
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=1357917228]
+root_node = NodePath("../Sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=949978050]
+shape = SubResource("RectangleShape2D_lml6s")
+debug_color = Color(0.83005625, 0.3120802, 0.6189874, 0.41960785)
