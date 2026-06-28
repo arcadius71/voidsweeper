@@ -4,7 +4,8 @@
 [ext_resource type="Shader" uid="uid://cn5ykduq2uhp1" path="res://shaders/textimation.gdshader" id="2_24vdb"]
 [ext_resource type="FontFile" uid="uid://dlvdd0jts0q5b" path="res://Assets/Misc/Boiled Pasta.ttf" id="2_b0f7g"]
 [ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="3_0fssv"]
-[ext_resource type="Texture2D" uid="uid://cihx8ogt1qrmf" path="res://icon.svg" id="5_0fssv"]
+[ext_resource type="Texture2D" uid="uid://dy7oc0g4s8sap" path="res://Assets/Images/archead.png" id="5_kp824"]
+[ext_resource type="Texture2D" uid="uid://dsyqlsi5v7fk" path="res://Assets/Images/Bitter.png" id="6_kp824"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sxtfl"]
 shader = ExtResource("2_24vdb")
@@ -91,7 +92,7 @@ offset_right = -96.0
 offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_0fssv")
+texture = ExtResource("5_kp824")
 expand_mode = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="frame1/Arc" unique_id=922068837]
@@ -124,7 +125,7 @@ offset_right = 288.0
 offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_0fssv")
+texture = ExtResource("6_kp824")
 expand_mode = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="frame1/Bitter" unique_id=1498042041]
