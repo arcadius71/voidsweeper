@@ -7,26 +7,28 @@ var MINE_COUNT := 3
 
 var curChapt := 0
 var lastround := 0
-var quickstreak := 0
+var combo := 0
+var gameOver := false
+var loss := false
 
 var boardCenter: Vector2
 var cells = GameData.currentCells
 var surroundingCells: Array[int]
 var offsetCoords: Vector2i
 var minesPlaced = GameData.minesPlaced
-var gameOver := false
 var basePosition := Vector2.ZERO
 
 @onready var clickSound: AudioStreamPlayer2D = $ClickSound
 @onready var flagSound: AudioStreamPlayer2D = $FlagSound
 @onready var bombSound: AudioStreamPlayer2D = $BombSound
 @onready var winSound: AudioStreamPlayer2D = $WinSound
-@onready var flashRect: ColorRect = $"../CanvasLayer/FlashRect"
-@onready var flashRect2: ColorRect = $"../CanvasLayer/FlashRect2"
+@onready var flashRect: ColorRect = $"../../CanvasLayer/FlashRect"
+@onready var flashRect2: ColorRect = $"../../CanvasLayer/FlashRect2"
 
-@onready var UInode = $"../UI"
+@onready var UInode = $"../../UI"
 @onready var depth_label: RichTextLabel = UInode.get_node("depth")
 @onready var time_label: RichTextLabel = UInode.get_node("timer")
+@onready var combo_label: RichTextLabel = UInode.get_node("Combo")
 
 func _ready() -> void:
 	if GameData.gameRound > 0 and not cells.is_empty():
@@ -271,7 +273,7 @@ func setUpMines(avoid: Vector2i) -> void:
 	var placed := 0
 
 	while placed < MINE_COUNT:
-		var i := randi() % cells.size()
+		var i = randi() % cells.size()
 
 		if not avoidIndices.has(i) and cells[i] == -1:
 			cells[i] = 0
@@ -497,7 +499,8 @@ func triggerGameOver(_hitMine: Vector2i) -> void:
 
 	flashScreen()
 	deathShake()
-
+	
+	combo = 0
 	for y in range(CELL_COLUMNS):
 		for x in range(CELL_ROWS):
 
@@ -546,10 +549,28 @@ func checkWin() -> void:
 
 	winSound.pitch_scale = randf_range(0.9, 1.1)
 	if Time.get_ticks_msec() - lastround < (3000 + 250 * GameData.gameRound):
-		quickstreak += 1
-		winSound.pitch_scale = 1.1 + quickstreak * .05
+		combo += 1
+		winSound.pitch_scale = 1.1 + combo * .05
+		combo_label.text = str(combo) + "x"
+		combo_label.modulate.a = 0
+		combo_label.position.y = 550
+		var tweenCombo := create_tween()
+		tweenCombo.tween_property(combo_label, "modulate:a", 1, .6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		tweenCombo.parallel()
+		tweenCombo.tween_property(combo_label, "position:y", 450, .8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
+		tweenCombo.tween_property(combo_label, "modulate:a", 0, .5)
 	else:
-		quickstreak = 0
+		if combo > 2:
+			combo_label.text = "Combo Lost"
+			combo_label.modulate.a = 0
+			combo_label.position.y = 450
+			var tweenCombo := create_tween()
+			tweenCombo.tween_property(combo_label, "modulate:a", 1, .6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+			tweenCombo.tween_property(combo_label, "position:y", 550, 1.6).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+			tweenCombo.parallel()
+			tweenCombo.tween_property(combo_label, "modulate:a", 0, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
+		combo = 0
+		
 	lastround = Time.get_ticks_msec()
 	winSound.play()
 
@@ -603,3 +624,13 @@ func _on_timer_timeout() -> void:
 	GameData.gameTime += 1
 	var time = GameData.gameTime
 	time_label.text = "%01d:%02d" % [int(time / 60.0) % 60, int(time) % 60]
+	if Time.get_ticks_msec() - lastround >= (3000 + 250 * GameData.gameRound) and combo > 1:
+		combo_label.text = "Combo Lost"
+		var tweenCombo := create_tween()
+		combo_label.modulate.a = 0
+		combo_label.position.y = 450
+		tweenCombo.tween_property(combo_label, "modulate:a", 1, .6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		tweenCombo.tween_property(combo_label, "position:y", 550, 1.6).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		tweenCombo.parallel()
+		tweenCombo.tween_property(combo_label, "modulate:a", 0, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
+		combo = 0

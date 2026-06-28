@@ -1,5 +1,6 @@
-res://Source/Scripts/GAME.gd
-res://Source/Scripts/ENEMY_GreatWhite.gd
-res://Source/main_menu.tscn
-res://Source/Scripts/main_menu.gd
-res://Source/Globals/GameData.gd
+res://Source/Global/OnLaunch.gd
+res://Source/Global/polygon_2d.tscn
+res://shaders/textimation.gdshader
+res://Source/Scripts/LoadIn.gd
+res://shaders/ripple.gdshader
+res://Source/minesweeper.tscn

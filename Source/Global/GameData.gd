@@ -4,6 +4,7 @@ const SAVE_PATH := "user://savegame.save"
 
 var gameRound := 0
 var depth := 0
+var lives := 1 # In the future be 3
 
 var currentCells: Array[int] = []
 var revealedCells: Array[bool] = []
@@ -38,6 +39,7 @@ func saveData() -> void:
 		"Biome": Biome,
 		"pastBiomes": pastBiomes,
 		"gameTime": gameTime,
+		"lives": lives,
 	}
 
 	save_file.store_line(JSON.stringify(data))
@@ -82,6 +84,7 @@ func loadData() -> bool:
 	#Biome = parsed.get("Biome", "Base")
 	#pastBiomes = parsed.get("pastBiomes", ["Base"])
 	gameTime = parsed.get("gameTime", 0)
+	lives = parsed.get("lives", 1)
 	
 	print(gameRound, " <round> ", depth, " <depth> ", currentCells, " <cells> ", revealedCells, " <revCells> ", flaggedCells, " <flagCells> ", minesPlaced, " <mineplaced>")
 	

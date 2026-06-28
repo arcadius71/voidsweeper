@@ -10,22 +10,30 @@ config_version=5
 
 [application]
 
-config/name="mines weop"
+config/name="VoidSweeper"
 run/main_scene="uid://2dawdv7s4hvi"
+config/custom_user_dir_name="VoidSweeper"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.014, 0.014, 0.04, 0)
+boot_splash/show_image=false
+config/icon="uid://b77fainof26da"
+boot_splash/minimum_display_time=100
 
 [autoload]
 
 Cursor="*uid://cog8pq4t0til4"
 GameData="*uid://oatqkjdbr16c"
+GI="*uid://557n8tmvg7c8"
+Polygon2d="*uid://d43w10jr085m"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=4
+window/size/transparent=true
 window/stretch/mode="canvas_items"
+window/per_pixel_transparency/allowed=true
 
 [input]
 
@@ -56,3 +64,4 @@ Reset={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+viewport/transparent_background=true

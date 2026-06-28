@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://d43w10jr085m"]
+
+[ext_resource type="Script" uid="uid://dbxhhfkr0jlv4" path="res://Source/Scripts/LoadIn.gd" id="1_7d137"]
+[ext_resource type="Shader" uid="uid://cn5ykduq2uhp1" path="res://shaders/textimation.gdshader" id="2_24vdb"]
+[ext_resource type="FontFile" uid="uid://dlvdd0jts0q5b" path="res://Assets/Misc/Boiled Pasta.ttf" id="2_b0f7g"]
+[ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="3_0fssv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sxtfl"]
+shader = ExtResource("2_24vdb")
+shader_parameter/scale = Vector2(15, 15)
+shader_parameter/strength = 0.2
+shader_parameter/fps = 8.0
+shader_parameter/noise = ExtResource("3_0fssv")
+
+[node name="Polygon2D" type="Polygon2D" unique_id=1305396110]
+z_index = 50
+position = Vector2(-493, -270)
+scale = Vector2(1.5, 1.5)
+color = Color(0.015686275, 0.015686275, 0.043137256, 1)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1919.9998, 219.29852, 1920, 1080, 0, 1080)
+script = ExtResource("1_7d137")
+
+[node name="frame" type="Control" parent="." unique_id=1507322719]
+layout_mode = 3
+offset_left = 328.66666
+offset_top = 180.00002
+offset_right = 1608.6666
+offset_bottom = 900.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="flavour" type="RichTextLabel" parent="frame" unique_id=382321258]
+material = SubResource("ShaderMaterial_sxtfl")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -3.0517578e-05
+offset_right = 640.0
+offset_bottom = 217.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_b0f7g")
+theme_override_font_sizes/normal_font_size = 52
+text = "Whats a flavour text"
+autowrap_mode = 2
+horizontal_alignment = 1
+justification_flags = 162
+
+[node name="title" type="RichTextLabel" parent="frame" unique_id=2009947850]
+material = SubResource("ShaderMaterial_sxtfl")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -217.5
+offset_right = 640.0
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_b0f7g")
+theme_override_font_sizes/normal_font_size = 52
+text = "Game created by ArcAngles"
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 2
+justification_flags = 162
