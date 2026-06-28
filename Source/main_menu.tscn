@@ -45,7 +45,7 @@ shader_parameter/tileTimeDesync = 5.0
 shader_parameter/backGroundDirX = 0.01500000397237999
 shader_parameter/backGroundDirY = 3.259879990946679e-09
 
-[node name="main menu" type="Node2D" unique_id=2075711906]
+[node name="menu" type="Node2D" unique_id=2075711906]
 script = ExtResource("1_pshii")
 
 [node name="Thelogso" type="Sprite2D" parent="." unique_id=2074952165]
@@ -145,9 +145,8 @@ position = Vector2(960, 540)
 scale = Vector2(1.25, 0.95)
 texture = ExtResource("10_mkbft")
 
-[node name="Espial" type="AudioStreamPlayer" parent="." unique_id=526285876]
+[node name="Theme" type="AudioStreamPlayer" parent="." unique_id=526285876]
 stream = ExtResource("12_4ebq3")
-autoplay = true
 
 [connection signal="pressed" from="Frame/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Frame/Bestiary" to="." method="_on_bestiary_pressed"]

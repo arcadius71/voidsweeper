@@ -22,12 +22,23 @@ script = ExtResource("1_7d137")
 
 [node name="frame" type="Control" parent="." unique_id=1507322719]
 layout_mode = 3
+anchors_preset = 0
 offset_left = 328.66666
 offset_top = 180.00002
 offset_right = 1608.6666
 offset_bottom = 900.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Button" type="Button" parent="frame" unique_id=1794897823]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
 
 [node name="flavour" type="RichTextLabel" parent="frame" unique_id=382321258]
 material = SubResource("ShaderMaterial_sxtfl")
@@ -43,11 +54,36 @@ offset_right = 640.0
 offset_bottom = 217.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("2_b0f7g")
 theme_override_font_sizes/normal_font_size = 52
 text = "Whats a flavour text"
 autowrap_mode = 2
 horizontal_alignment = 1
+justification_flags = 162
+
+[node name="warn" type="RichTextLabel" parent="frame" unique_id=675868101]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_sxtfl")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.6667
+offset_top = 142.66663
+offset_right = 639.3334
+offset_bottom = 360.16663
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("2_b0f7g")
+theme_override_font_sizes/normal_font_size = 32
+text = "Click to continue"
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 2
 justification_flags = 162
 
 [node name="title" type="RichTextLabel" parent="frame" unique_id=2009947850]
@@ -64,6 +100,7 @@ offset_right = 640.0
 offset_bottom = -3.0517578e-05
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("2_b0f7g")
 theme_override_font_sizes/normal_font_size = 52
 text = "Game created by ArcAngles"
@@ -71,3 +108,5 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 2
 justification_flags = 162
+
+[connection signal="pressed" from="frame/Button" to="." method="_on_button_pressed"]

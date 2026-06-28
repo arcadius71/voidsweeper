@@ -1,6 +1,4 @@
-res://Source/Global/OnLaunch.gd
 res://Source/Global/polygon_2d.tscn
 res://shaders/textimation.gdshader
-res://Source/Scripts/LoadIn.gd
 res://shaders/ripple.gdshader
-res://Source/minesweeper.tscn
+res://Source/Scripts/LoadIn.gd
