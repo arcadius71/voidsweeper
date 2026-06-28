@@ -192,7 +192,7 @@ func completeRestart():
 
 func resetGame() -> void:
 	var Round = GameData.gameRound
-	MINE_COUNT = randi_range(clamp(Round / 3,1,999), clamp(Round / 1.3,2,999))
+	MINE_COUNT = randi_range(clamp(Round / 3,1,999), clamp(Round / 1.6,2,999))
 	
 	var chapt = floori(Round/5)
 	

@@ -4,6 +4,7 @@ extends Node2D
 
 func _ready() -> void:
 	$"Frame/ButtonVisual".frame = 0 if Saved else 1
+	$Theme.seek(1.5)
 	GameData.saveData()
 
 func _process(_delta: float) -> void:

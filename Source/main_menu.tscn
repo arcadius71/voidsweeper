@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://2dawdv7s4hvi"]
 
 [ext_resource type="Script" uid="uid://b6flxrhngqdjk" path="res://Source/Scripts/main_menu.gd" id="1_pshii"]
+[ext_resource type="AudioStream" uid="uid://summdij8sqij" path="res://Assets/Audio/OceanWaves.mp3" id="2_328ab"]
 [ext_resource type="Shader" uid="uid://nhdmeepg25em" path="res://shaders/outline.gdshader" id="2_ljrqp"]
 [ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://Assets/Images/asdkj.jpg" id="3_7gvkx"]
 [ext_resource type="Texture2D" uid="uid://dwyrvco4f4l4g" path="res://Assets/Images/thelogso.png" id="4_84wvw"]
@@ -47,6 +48,12 @@ shader_parameter/backGroundDirY = 3.259879990946679e-09
 
 [node name="menu" type="Node2D" unique_id=2075711906]
 script = ExtResource("1_pshii")
+
+[node name="Waves" type="AudioStreamPlayer" parent="." unique_id=1019772830]
+stream = ExtResource("2_328ab")
+volume_db = -20.0
+autoplay = true
+parameters/looping = true
 
 [node name="Thelogso" type="Sprite2D" parent="." unique_id=2074952165]
 z_index = -1
@@ -140,13 +147,15 @@ pivot_offset = Vector2(960, 540)
 mouse_filter = 2
 
 [node name="Vignette" type="Sprite2D" parent="." unique_id=394560205]
-modulate = Color(1, 1, 1, 0.39215687)
-position = Vector2(960, 540)
-scale = Vector2(1.25, 0.95)
+modulate = Color(1, 1, 1, 0.57254905)
+position = Vector2(960, 517.5)
+scale = Vector2(1.25, 0.9475)
 texture = ExtResource("10_mkbft")
 
 [node name="Theme" type="AudioStreamPlayer" parent="." unique_id=526285876]
 stream = ExtResource("12_4ebq3")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="Frame/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Frame/Bestiary" to="." method="_on_bestiary_pressed"]

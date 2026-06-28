@@ -2,3 +2,7 @@ res://Source/Global/polygon_2d.tscn
 res://shaders/textimation.gdshader
 res://shaders/ripple.gdshader
 res://Source/Scripts/LoadIn.gd
+res://Source/main_menu.tscn
+res://Source/Scripts/GAME.gd
+res://Source/Scripts/main_menu.gd
+res://Source/minesweeper.tscn

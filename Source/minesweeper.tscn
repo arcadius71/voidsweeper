@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="12_vso7h"]
 [ext_resource type="Script" uid="uid://cowqy7l2yu0fj" path="res://Source/Scripts/DepthEffects.gd" id="14_vso7h"]
 [ext_resource type="Script" uid="uid://l2hih7fl74h4" path="res://Source/ShopUI.gd" id="16_kxm63"]
+[ext_resource type="AudioStream" uid="uid://k0do0fa5b372" path="res://Assets/Audio/OceanHome.MP3" id="18_p5wao"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kjjcx"]
 shader = ExtResource("1_o5st7")
@@ -302,6 +303,11 @@ offset_bottom = 164.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("3_h640s")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1226246685]
+stream = ExtResource("18_p5wao")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="UI/Button" to="UI" method="_return_MainMenu"]
 [connection signal="timeout" from="Timer" to="Minesweeper/big sweep" method="_on_timer_timeout"]
