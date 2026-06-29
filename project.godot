@@ -22,7 +22,7 @@ boot_splash/minimum_display_time=100
 [autoload]
 
 Cursor="*uid://cog8pq4t0til4"
-GameData="*uid://oatqkjdbr16c"
+GD="*uid://oatqkjdbr16c"
 GI="*uid://557n8tmvg7c8"
 Polygon2d="*uid://d43w10jr085m"
 

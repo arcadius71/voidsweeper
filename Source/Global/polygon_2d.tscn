@@ -16,8 +16,8 @@ shader_parameter/noise = ExtResource("3_0fssv")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lml6s"]
 shader = ExtResource("2_24vdb")
-shader_parameter/scale = Vector2(1, 1)
-shader_parameter/strength = 1.0
+shader_parameter/scale = Vector2(2, 2)
+shader_parameter/strength = 0.5
 shader_parameter/fps = 6.0
 shader_parameter/noise = ExtResource("3_0fssv")
 
@@ -35,19 +35,6 @@ scale = Vector2(1.5, 1.5)
 color = Color(0.015686275, 0.015686275, 0.043137256, 1)
 polygon = PackedVector2Array(0, 0, 1920, 0, 1919.9998, 219.29852, 1920, 1080, 0, 1080)
 script = ExtResource("1_7d137")
-
-[node name="Button" type="Button" parent="." unique_id=1794897823]
-modulate = Color(1, 1, 1, 0)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 270.66666
-offset_top = 139.33333
-offset_right = 1663.3334
-offset_bottom = 955.3334
-grow_horizontal = 2
-grow_vertical = 2
-mouse_force_pass_scroll_events = false
 
 [node name="frame1" type="Control" parent="." unique_id=1507322719]
 layout_mode = 3
@@ -126,7 +113,7 @@ offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_kp824")
-expand_mode = 1
+stretch_mode = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="frame1/Bitter" unique_id=1498042041]
 material = SubResource("ShaderMaterial_df12j")
@@ -170,5 +157,3 @@ autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
-
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

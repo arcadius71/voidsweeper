@@ -8,9 +8,16 @@ var flavours = [
 	"Play deluxe horse attack",
 	"the great fauTASTIC",
 	"ROUXLS KAARD IS THE GOAT",
-	"Amazing Pomni World is the greatest",
+	"the Amazing Pomni World is the greatest",
+	"Claude.. Kill this man",
+	"You can exit the game now...",
+	"idk i just got here",
+	"But what if the horse's attack was... Definitive",
+	"But what if the Sweeper was... Void",
+	"But what if the Bitter... Does",
 ]
 
+@onready var menu:Node2D = get_node_or_null("/root/menu")
 @onready var theme_player:AudioStreamPlayer = get_node_or_null("/root/menu/Theme")
 
 func _ready():

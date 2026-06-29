@@ -1,6 +1,10 @@
-res://Source/Scripts/LoadIn.gd
-res://Source/Scripts/GAME.gd
-res://Source/Scripts/main_menu.gd
-res://Source/Global/polygon_2d.tscn
+res://Source/main_menu.tscn
 res://shaders/textimation.gdshader
+res://shaders/outline.gdshader
 res://shaders/ripple.gdshader
+res://Source/minesweeper.tscn
+res://Source/-1life.gd
+res://Source/Scripts/GAME.gd
+res://Source/Global/GameData.gd
+res://UpdateLog.gd
+res://Source/Scripts/main_menu.gd

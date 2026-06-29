@@ -6,7 +6,7 @@ var Enemies: Dictionary = {
 	"Great White Shark": {
 		"Weight": 1,
 		"Rarity": "Common",
-		"Path": "res://Source/Scenes/ENEMY_GreatWhite.tscn", # use a .tscn file plz
+		"Path": "res://Source/Enemies/ENEMY_GreatWhite.tscn", # use a .tscn file plz
 		"Scene": null
 	},
 }

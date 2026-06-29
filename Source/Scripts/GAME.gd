@@ -1,10 +1,6 @@
 extends TileMapLayer
 @warning_ignore_start("integer_division")
 
-var CELL_ROWS := 5
-var CELL_COLUMNS := 5
-var MINE_COUNT := 3
-
 var curChapt := 0
 var lastround := 0
 var combo := 0
@@ -12,10 +8,10 @@ var gameOver := false
 var loss := false
 
 var boardCenter: Vector2
-var cells = GameData.currentCells
+var cells = GD.currentCells
 var surroundingCells: Array[int]
 var offsetCoords: Vector2i
-var minesPlaced = GameData.minesPlaced
+var minesPlaced = GD.minesPlaced
 var basePosition := Vector2.ZERO
 
 @onready var clickSound: AudioStreamPlayer2D = $ClickSound
@@ -31,14 +27,14 @@ var basePosition := Vector2.ZERO
 @onready var combo_label: RichTextLabel = UInode.get_node("Combo")
 
 func _ready() -> void:
-	if GameData.gameRound > 0 and not cells.is_empty():
-		curChapt = floori(GameData.gameRound / 5)
-		CELL_ROWS = curChapt + 5
-		CELL_COLUMNS = curChapt + 5
+	if GD.gameRound > 0 and not cells.is_empty():
+		curChapt = floori(GD.gameRound / 5)
+		GD.CELL_ROWS = curChapt + 5
+		GD.CELL_COLUMNS = curChapt + 5
 
 		loadBoardFromSave()
 	else:
-		MINE_COUNT = randi_range(1, 3)
+		GD.MINE_COUNT = randi_range(1, 3)
 
 		setUpBoard()
 	repositionBoard()
@@ -50,16 +46,16 @@ func _ready() -> void:
 func loadBoardFromSave() -> void:
 	clear()
 
-	minesPlaced = GameData.minesPlaced
+	minesPlaced = GD.minesPlaced
 
-	var expectedSize := CELL_ROWS * CELL_COLUMNS
-	while GameData.revealedCells.size() < expectedSize:
-		GameData.revealedCells.append(false)
-	while GameData.flaggedCells.size() < expectedSize:
-		GameData.flaggedCells.append(false)
+	var expectedSize := GD.CELL_ROWS * GD.CELL_COLUMNS
+	while GD.revealedCells.size() < expectedSize:
+		GD.revealedCells.append(false)
+	while GD.flaggedCells.size() < expectedSize:
+		GD.flaggedCells.append(false)
 
-	for y in range(CELL_COLUMNS):
-		for x in range(CELL_ROWS):
+	for y in range(GD.CELL_COLUMNS):
+		for x in range(GD.CELL_ROWS):
 			var coord := Vector2i(x, y)
 			var idx := getCellIndex(coord)
 
@@ -67,9 +63,9 @@ func loadBoardFromSave() -> void:
 				set_cell(coord, 0, Vector2i(0, 0))
 				continue
 
-			if GameData.flaggedCells[idx]:
+			if GD.flaggedCells[idx]:
 				set_cell(coord, 0, Vector2i(1, 0))
-			elif GameData.revealedCells[idx]:
+			elif GD.revealedCells[idx]:
 				set_cell(coord, 0, atlasForValue(cells[idx]))
 			else:
 				set_cell(coord, 0, Vector2i(0, 0))
@@ -101,15 +97,15 @@ func atlasForValue(value: int) -> Vector2i:
 
 func repositionBoard() -> void:
 	var viewport_size := get_viewport_rect().size
-	var board_width := CELL_ROWS * 64.0
-	var board_height := CELL_COLUMNS * 64.0
+	var board_width := GD.CELL_ROWS * 64.0
+	var board_height := GD.CELL_COLUMNS * 64.0
 
 	position.x = (viewport_size.x - board_width) / 2.0
 	position.y = (viewport_size.y - board_height) / 2.0
 
 	basePosition = position
 	boardCenter = position + Vector2(board_width, board_height) / 2.
-	depth_label.text = "Depth: " + str(GameData.depth)
+	depth_label.text = "Depth: " + str(GD.depth)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_SIZE_CHANGED:
@@ -152,18 +148,18 @@ func flashWin() -> void:
 	tween.tween_property(flashRect2, "color", Color(0, 1, 0, 0.0), 1.0)
 
 func completeRestart():
-	var start_depth = GameData.depth
+	var start_depth = GD.depth
 
-	GameData.resetData()
+	GD.resetData()
  
 	curChapt = 0
-	CELL_ROWS = 5
-	CELL_COLUMNS = 5
-	MINE_COUNT = randi_range(1,3)
+	GD.CELL_ROWS = 5
+	GD.CELL_COLUMNS = 5
+	GD.MINE_COUNT = randi_range(1,3)
  
 	setUpBoard()
 	repositionBoard()
-	GameData.saveData()
+	GD.saveData()
 	
 	var ret = createClone()
 	var clone = ret[0]
@@ -191,8 +187,8 @@ func completeRestart():
 	depth_label.text = "Depth: 0"
 
 func resetGame() -> void:
-	var Round = GameData.gameRound
-	MINE_COUNT = randi_range(clamp(Round / 3,1,999), clamp(Round / 1.6,2,999))
+	var Round = GD.gameRound
+	GD.MINE_COUNT = randi_range(clamp(Round / 3,1,999), clamp(Round / 1.6,2,999))
 	
 	var chapt = floori(Round/5)
 	
@@ -200,24 +196,24 @@ func resetGame() -> void:
 	modulate.a = 1
 
 	var depth_gain = randi_range(18, 22)
-	var start_depth = GameData.depth
+	var start_depth = GD.depth
 	var end_depth = start_depth + depth_gain
 	
-	if chapt != curChapt and not GameData.fromcontinue:
+	if chapt != curChapt and not GD.fromcontinue:
 		curChapt = chapt
 		end_depth = chapt * 200
 
-	GameData.depth = end_depth
+	GD.depth = end_depth
 	var depth_tween := create_tween()
 	depth_tween.tween_method(func(value: int):
 		depth_label.text = "Depth: %d" % value
 	, start_depth, end_depth, 1.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 
-	CELL_ROWS = floori(Round/5) + 5
-	CELL_COLUMNS = floori(Round/5) + 5
+	GD.CELL_ROWS = floori(Round/5) + 5
+	GD.CELL_COLUMNS = floori(Round/5) + 5
 	setUpBoard()
 	repositionBoard()
-	GameData.saveData()
+	GD.saveData()
 
 	var ret = createClone()
 	var clone = ret[0]
@@ -246,18 +242,18 @@ func resetGame() -> void:
 func setUpBoard() -> void:
 	clear() # remove ALL previously-set tiles, even ones outside the new board size
 	cells.clear()
-	GameData.revealedCells.clear()
-	GameData.flaggedCells.clear()
+	GD.revealedCells.clear()
+	GD.flaggedCells.clear()
 
 	minesPlaced = false
-	GameData.minesPlaced = false
+	GD.minesPlaced = false
 	
-	for y in range(CELL_COLUMNS):
-		for x in range(CELL_ROWS):
+	for y in range(GD.CELL_COLUMNS):
+		for x in range(GD.CELL_ROWS):
 			set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
 			cells.append(-1)
-			GameData.revealedCells.append(false)
-			GameData.flaggedCells.append(false)
+			GD.revealedCells.append(false)
+			GD.flaggedCells.append(false)
 
 func setUpMines(avoid: Vector2i) -> void:
 	cells.fill(-1)
@@ -272,7 +268,7 @@ func setUpMines(avoid: Vector2i) -> void:
 
 	var placed := 0
 
-	while placed < MINE_COUNT:
+	while placed < GD.MINE_COUNT:
 		var i = randi() % cells.size()
 
 		if not avoidIndices.has(i) and cells[i] == -1:
@@ -280,13 +276,13 @@ func setUpMines(avoid: Vector2i) -> void:
 			placed += 1
 
 	minesPlaced = true
-	GameData.minesPlaced = true
+	GD.minesPlaced = true
 
 	setUpNumbers()
 
 func setUpNumbers() -> void:
-	for y in range(CELL_COLUMNS):
-		for x in range(CELL_ROWS):
+	for y in range(GD.CELL_COLUMNS):
+		for x in range(GD.CELL_ROWS):
 
 			var idx := getCellIndex(Vector2i(x, y))
 
@@ -329,7 +325,7 @@ func _input(event: InputEvent) -> void:
 
 			revealCell(cellAtMouse)
 
-		GameData.saveData()
+		GD.saveData()
 
 	elif event.is_action_pressed("flag"):
 		var flagIdx := getCellIndex(cellAtMouse)
@@ -344,13 +340,13 @@ func _input(event: InputEvent) -> void:
 
 		if atlas == Vector2i(0, 0):
 			set_cell(cellAtMouse, 0, Vector2i(1, 0))
-			GameData.flaggedCells[flagIdx] = true
+			GD.flaggedCells[flagIdx] = true
 
 		elif atlas == Vector2i(1, 0):
 			set_cell(cellAtMouse, 0, Vector2i(0, 0))
-			GameData.flaggedCells[flagIdx] = false
+			GD.flaggedCells[flagIdx] = false
 
-		GameData.saveData()
+		GD.saveData()
 
 func isFlagged(cellCoords: Vector2i) -> bool:
 	return get_cell_atlas_coords(cellCoords) == Vector2i(1, 0)
@@ -448,10 +444,11 @@ func revealCell(cellCoords: Vector2i, shouldCheckWin := true) -> void:
 		var atlasCoords: Vector2i = atlasForValue(cells[idx])
 
 		set_cell(current, 0, atlasCoords)
-		GameData.revealedCells[idx] = true
+		GD.revealedCells[idx] = true
 
 		if cells[idx] == 0 and not gameOver:
-			triggerGameOver(current)
+			if not gameOver:
+				GD.lives -= 1
 			return
 
 		if cells[idx] == -1:
@@ -483,61 +480,16 @@ func createClone():
 	get_parent().add_child(pivot)
 
 	pivot.add_child(clone)
-	clone.position = -Vector2(CELL_ROWS, CELL_COLUMNS) * 64.0 / 2.0
+	clone.position = -Vector2(GD.CELL_ROWS, GD.CELL_COLUMNS) * 64.0 / 2.0
 
 	return [clone, pivot]
-
-func triggerGameOver(_hitMine: Vector2i) -> void:
-	if gameOver:
-		return
-
-	gameOver = true
-	GameData.gameRound = 0
-
-	bombSound.pitch_scale = randf_range(0.9, 1.1)
-	bombSound.play()
-
-	flashScreen()
-	deathShake()
-	
-	combo = 0
-	for y in range(CELL_COLUMNS):
-		for x in range(CELL_ROWS):
-
-			var coord := Vector2i(x, y)
-			var idx := getCellIndex(coord)
-
-			if cells[idx] == 0 and not isFlagged(coord):
-				set_cell(coord, 0, Vector2i(2, 0))
-
-			elif cells[idx] != 0 and isFlagged(coord):
-				set_cell(coord, 0, Vector2i(0, 3))
-
-	var ret = createClone()
-	var clone = ret[0]
-	var pivot = ret[1]
-
-	modulate.a = 0
-	clone.modulate.a = 1
-	
-	var tween := create_tween()
-	tween.set_parallel(true)
-	tween.tween_property(clone, "modulate:a", 0, .8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	tween.tween_property(pivot, "scale", Vector2(0,0), .8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	tween.play()
-	
-	await get_tree().create_timer(.6).timeout
-	completeRestart()
-	await get_tree().create_timer(.2).timeout
-	clone.queue_free()
-	pivot.queue_free()
 
 func checkWin() -> void:
 	if gameOver:
 		return
-	print(CELL_COLUMNS, CELL_ROWS)
-	for y in range(CELL_COLUMNS):
-		for x in range(CELL_ROWS):
+	print(GD.CELL_COLUMNS, GD.CELL_ROWS)
+	for y in range(GD.CELL_COLUMNS):
+		for x in range(GD.CELL_ROWS):
 			var coord := Vector2i(x, y)
 			var idx := getCellIndex(coord)
 			if cells[idx] != 0 and not isRevealed(coord):
@@ -548,7 +500,7 @@ func checkWin() -> void:
 	flashWin()
 
 	winSound.pitch_scale = randf_range(0.9, 1.1)
-	if Time.get_ticks_msec() - lastround < (3000 + 250 * GameData.gameRound):
+	if Time.get_ticks_msec() - lastround < (3000 + 250 * GD.gameRound):
 		combo += 1
 		winSound.pitch_scale = 1.1 + combo * .05
 		combo_label.text = str(combo) + "x"
@@ -574,7 +526,7 @@ func checkWin() -> void:
 	lastround = Time.get_ticks_msec()
 	winSound.play()
 
-	GameData.gameRound += 1
+	GD.gameRound += 1
 	
 	var ret = createClone()
 	var clone = ret[0]
@@ -599,8 +551,8 @@ func checkWin() -> void:
 
 func getCellIndex(cellCoords: Vector2i) -> int:
 	if cellCoords.x >= 0 and cellCoords.y >= 0:
-		if cellCoords.x < CELL_ROWS and cellCoords.y < CELL_COLUMNS:
-			return cellCoords.y * CELL_ROWS + cellCoords.x
+		if cellCoords.x < GD.CELL_ROWS and cellCoords.y < GD.CELL_COLUMNS:
+			return cellCoords.y * GD.CELL_ROWS + cellCoords.x
 
 	return -1
 
@@ -621,10 +573,10 @@ func getSurroundingCells(cellCoords: Vector2i) -> Array[int]:
 
 
 func _on_timer_timeout() -> void:
-	GameData.gameTime += 1
-	var time = GameData.gameTime
+	GD.gameTime += 1
+	var time = GD.gameTime
 	time_label.text = "%01d:%02d" % [int(time / 60.0) % 60, int(time) % 60]
-	if Time.get_ticks_msec() - lastround >= (3000 + 250 * GameData.gameRound) and combo > 1:
+	if Time.get_ticks_msec() - lastround >= (3000 + 250 * GD.gameRound) and combo > 1:
 		combo_label.text = "Combo Lost"
 		var tweenCombo := create_tween()
 		combo_label.modulate.a = 0
@@ -634,3 +586,51 @@ func _on_timer_timeout() -> void:
 		tweenCombo.parallel()
 		tweenCombo.tween_property(combo_label, "modulate:a", 0, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
 		combo = 0
+
+func _process(_dt: float) -> void:
+	if GD.lives <= 0:
+		GD.lives = 100
+		gameOver = true
+		GD.gameRound = 0
+
+		bombSound.pitch_scale = randf_range(0.9, 1.1)
+		bombSound.play()
+
+		flashScreen()
+		deathShake()
+		
+		combo = 0
+		for y in range(GD.CELL_COLUMNS):
+			for x in range(GD.CELL_ROWS):
+
+				var coord := Vector2i(x, y)
+				var idx := getCellIndex(coord)
+
+				if cells[idx] == 0 and not isFlagged(coord):
+					set_cell(coord, 0, Vector2i(2, 0))
+
+				elif cells[idx] != 0 and isFlagged(coord):
+					set_cell(coord, 0, Vector2i(0, 3))
+
+		var ret = createClone()
+		var clone = ret[0]
+		var pivot = ret[1]
+
+		modulate.a = 0
+		clone.modulate.a = 1
+		
+		var tween := create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(clone, "modulate:a", 0, .8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		tween.tween_property(pivot, "scale", Vector2(0,0), .8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		tween.play()
+		
+		await get_tree().create_timer(.6).timeout
+		completeRestart()
+		await get_tree().create_timer(.2).timeout
+		clone.queue_free()
+		pivot.queue_free()
+	
+	
+	
+	

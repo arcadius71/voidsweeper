@@ -13,8 +13,8 @@ var bands = [
 ]
 
 func DepthEffects():
-	if lastDepth != GameData.depth:
-		lastDepth = GameData.depth
+	if lastDepth != GD.depth:
+		lastDepth = GD.depth
 		color = getDepthColor(lastDepth)
 
 func getDepthColor(depth: int) -> Color:

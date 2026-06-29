@@ -5,6 +5,13 @@ const SAVE_PATH := "user://savegame.save"
 var gameRound := 0
 var depth := 0
 var lives := 1 # In the future be 3
+var CELL_ROWS := 5
+var CELL_COLUMNS := 5
+var MINE_COUNT := 3
+var curChapt := 0
+var lastround := 0
+var gameOver := false
+var loss := false
 
 var currentCells: Array[int] = []
 var revealedCells: Array[bool] = []
@@ -13,9 +20,8 @@ var flaggedCells: Array[bool] = []
 var minesPlaced = false
 var fromcontinue = false
 
-var enemies := [] # maybe needs array??? maybe table??? idfk
+var enemies := []
 var Biome := "Base"
-var pastBiomes = ["Base"]
 var gameTime := 0
 
 func _ready() -> void:
@@ -37,7 +43,6 @@ func saveData() -> void:
 		"minesPlaced": minesPlaced,
 		"enemies": enemies,
 		"Biome": Biome,
-		"pastBiomes": pastBiomes,
 		"gameTime": gameTime,
 		"lives": lives,
 	}
@@ -98,15 +103,15 @@ func deleteSaveFile() -> void:
 		DirAccess.remove_absolute(SAVE_PATH)
 
 func resetData() -> void:
-	gameRound = 0 # rounds but whatever
+	gameRound = 0
 	depth = 0
+	lives = 1
 	currentCells = []
 	revealedCells = []
 	flaggedCells = []
 	minesPlaced = false
 	fromcontinue = false
-	enemies = [] # maybe needs array??? maybe table??? idfk
+	enemies = []
 	Biome = "Base"
-	pastBiomes = ["Base"]
 	gameTime = 0
 	saveData() # gotta save so u cant just go back to old save

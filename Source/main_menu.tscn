@@ -9,10 +9,14 @@
 [ext_resource type="Script" uid="uid://buiatgtlus7xr" path="res://Source/Scripts/MoveFromCursor.gd" id="5_sf432"]
 [ext_resource type="Texture2D" uid="uid://dm8pslkmyfogb" path="res://Assets/Images/TextNoGrad.png" id="6_sf432"]
 [ext_resource type="Texture2D" uid="uid://dgamrcj6tw12b" path="res://Assets/Images/SelectionBox.png" id="7_ljrqp"]
-[ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="8_84wvw"]
-[ext_resource type="Texture2D" uid="uid://cihx8ogt1qrmf" path="res://icon.svg" id="9_mkbft"]
 [ext_resource type="Texture2D" uid="uid://dmbkjmh2g4ypf" path="res://Assets/Images/BoxVignette.png" id="10_mkbft"]
+[ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="10_uv2hk"]
+[ext_resource type="Texture2D" uid="uid://cny4u13iwpmuv" path="res://Assets/Images/IsoTiles.png" id="11_328ab"]
 [ext_resource type="AudioStream" uid="uid://cd7sj02fbi25i" path="res://Assets/Audio/espial.mp3" id="12_4ebq3"]
+[ext_resource type="Shader" uid="uid://cn5ykduq2uhp1" path="res://shaders/textimation.gdshader" id="12_uv2hk"]
+[ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="13_uqtv4"]
+[ext_resource type="AudioStream" uid="uid://fvegbaorr5ec" path="res://Assets/Audio/winreverb.wav" id="16_uqtv4"]
+[ext_resource type="AudioStream" uid="uid://dqiyiablmsbs1" path="res://Assets/Audio/menuClick.wav" id="17_bi6og"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jix8l"]
 shader = ExtResource("2_ljrqp")
@@ -27,13 +31,13 @@ shader_parameter/textureSpeed = 0.05000047737500068
 shader_parameter/tolerance = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sf432"]
-shader = ExtResource("8_84wvw")
-shader_parameter/waterNoise = ExtResource("9_mkbft")
+shader = ExtResource("10_uv2hk")
+shader_parameter/waterNoise = ExtResource("11_328ab")
 shader_parameter/waterDistortionNoise = ExtResource("3_7gvkx")
 shader_parameter/waterColor = Color(0.117, 0.27, 0.58, 1)
 shader_parameter/colorCorection = 0.0499999988824
 shader_parameter/distortionForce = 0.0400000019
-shader_parameter/WDBrightness = 0.05000000074506
+shader_parameter/WDBrightness = 0.5000000074506
 shader_parameter/WDFreq = 0.35000000521540997
 shader_parameter/WDSize = 0.70000002533198
 shader_parameter/WDSpeed = 9.2500001229349
@@ -45,6 +49,13 @@ shader_parameter/tileOffsetSeed = 10.0
 shader_parameter/tileTimeDesync = 5.0
 shader_parameter/backGroundDirX = 0.01500000397237999
 shader_parameter/backGroundDirY = 3.259879990946679e-09
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qrdyc"]
+shader = ExtResource("12_uv2hk")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/fps = 6.0
+shader_parameter/noise = ExtResource("13_uqtv4")
 
 [node name="menu" type="Node2D" unique_id=2075711906]
 script = ExtResource("1_pshii")
@@ -148,6 +159,7 @@ mouse_filter = 2
 
 [node name="Vignette" type="Sprite2D" parent="." unique_id=394560205]
 modulate = Color(1, 1, 1, 0.57254905)
+material = SubResource("ShaderMaterial_qrdyc")
 position = Vector2(960, 517.5)
 scale = Vector2(1.25, 0.9475)
 texture = ExtResource("10_mkbft")
@@ -156,6 +168,26 @@ texture = ExtResource("10_mkbft")
 stream = ExtResource("12_4ebq3")
 autoplay = true
 parameters/looping = true
+
+[node name="Cover" type="Polygon2D" parent="." unique_id=841489923]
+modulate = Color(1, 1, 1, 0)
+z_index = 50
+position = Vector2(-493, -270)
+scale = Vector2(1.5, 1.5)
+color = Color(0.015686275, 0.015686275, 0.043137256, 1)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
+
+[node name="SFX" type="Control" parent="." unique_id=253528960]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="startSound" type="AudioStreamPlayer" parent="SFX" unique_id=1388283012]
+stream = ExtResource("16_uqtv4")
+
+[node name="clickSound" type="AudioStreamPlayer" parent="SFX" unique_id=1326985890]
+stream = ExtResource("17_bi6og")
 
 [connection signal="pressed" from="Frame/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Frame/Bestiary" to="." method="_on_bestiary_pressed"]
