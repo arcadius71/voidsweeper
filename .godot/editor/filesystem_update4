@@ -2,9 +2,7 @@ res://Source/main_menu.tscn
 res://shaders/textimation.gdshader
 res://shaders/outline.gdshader
 res://shaders/ripple.gdshader
-res://Source/minesweeper.tscn
-res://Source/-1life.gd
-res://Source/Scripts/GAME.gd
-res://Source/Global/GameData.gd
-res://UpdateLog.gd
 res://Source/Scripts/main_menu.gd
+res://Source/minesweeper.tscn
+res://Source/minesweepertrans.gd
+res://Source/Global/GameInfo.gd

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://pk0en3c7pwui"]
 
+[ext_resource type="Script" uid="uid://dq54abbs0p7fe" path="res://Source/minesweepertrans.gd" id="1_lycl2"]
 [ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="1_o5st7"]
 [ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://Assets/Images/asdkj.jpg" id="2_sxvcx"]
 [ext_resource type="Script" uid="uid://bng1nyt2o3t8h" path="res://Source/Scripts/GAME.gd" id="2_xrf8k"]
@@ -72,6 +73,7 @@ sources/0 = SubResource("TileSetAtlasSource_nlm7j")
 
 [node name="Node2D" type="Node2D" unique_id=1723676746]
 z_index = -5
+script = ExtResource("1_lycl2")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1316698384]
 
@@ -329,14 +331,13 @@ stream = ExtResource("18_p5wao")
 autoplay = true
 parameters/looping = true
 
-[node name="Cover" type="Polygon2D" parent="." unique_id=1305396110]
-visible = false
+[node name="Cover" type="Polygon2D" parent="." unique_id=1403644621]
 modulate = Color(1, 1, 1, 0)
 z_index = 50
 position = Vector2(-493, -270)
 scale = Vector2(1.5, 1.5)
 color = Color(0.015686275, 0.015686275, 0.043137256, 1)
-polygon = PackedVector2Array(0, 0, 1920, 0, 1919.9998, 219.29852, 1920, 1080, 0, 1080)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
 
 [connection signal="pressed" from="UI/Button" to="UI" method="_return_MainMenu"]
 [connection signal="timeout" from="Timer" to="Minesweeper/big sweep" method="_on_timer_timeout"]
