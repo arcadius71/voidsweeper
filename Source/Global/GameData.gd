@@ -4,7 +4,7 @@ const SAVE_PATH := "user://savegame.save"
 
 var gameRound := 0
 var depth := 0
-var lives := 1 # In the future be 3
+var lives := 3 # In the future be 3
 var CELL_ROWS := 5
 var CELL_COLUMNS := 5
 var MINE_COUNT := 3
@@ -105,13 +105,19 @@ func deleteSaveFile() -> void:
 func resetData() -> void:
 	gameRound = 0
 	depth = 0
-	lives = 1
+	lives = 3 # In the future be 3
+	gameOver = false
+	loss = false
+
 	currentCells = []
 	revealedCells = []
 	flaggedCells = []
+
 	minesPlaced = false
 	fromcontinue = false
+
 	enemies = []
 	Biome = "Base"
 	gameTime = 0
+	#if Bool:
 	saveData() # gotta save so u cant just go back to old save

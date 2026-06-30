@@ -4,7 +4,6 @@
 [ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="1_o5st7"]
 [ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://Assets/Images/asdkj.jpg" id="2_sxvcx"]
 [ext_resource type="Script" uid="uid://bng1nyt2o3t8h" path="res://Source/Scripts/GAME.gd" id="2_xrf8k"]
-[ext_resource type="Texture2D" uid="uid://chpuuar72my05" path="res://Assets/Images/Tiles.png" id="3_2otjt"]
 [ext_resource type="Texture2D" uid="uid://cihx8ogt1qrmf" path="res://icon.svg" id="3_h640s"]
 [ext_resource type="AudioStream" uid="uid://bqciu4ek5410j" path="res://Assets/Audio/flag.wav" id="3_nlm7j"]
 [ext_resource type="AudioStream" uid="uid://56oxycwtxw50" path="res://Assets/Audio/reveal.wav" id="3_xrf8k"]
@@ -23,7 +22,6 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kjjcx"]
 shader = ExtResource("1_o5st7")
-shader_parameter/waterNoise = ExtResource("3_2otjt")
 shader_parameter/waterDistortionNoise = ExtResource("2_sxvcx")
 shader_parameter/waterColor = Color(0.117, 0.27, 0.58, 1)
 shader_parameter/colorCorection = 0.0999999977648
@@ -47,6 +45,13 @@ shader_parameter/scale = Vector2(12, 12)
 shader_parameter/strength = 0.2
 shader_parameter/fps = 6.0
 shader_parameter/noise = ExtResource("12_vso7h")
+
+[sub_resource type="Gradient" id="Gradient_lycl2"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lml6s"]
+gradient = SubResource("Gradient_lycl2")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gcwbd"]
 load_path = "res://.godot/imported/Tiles.png-825b95a5145508fffe81ba0fc1c92c0b.ctex"
@@ -167,7 +172,7 @@ texture = ExtResource("3_h640s")
 stretch_mode = 2
 
 [node name="Button" type="Button" parent="UI" unique_id=207163918]
-z_index = 3
+z_index = -5
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -203,7 +208,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Button2" type="Button" parent="UI" unique_id=1109312191]
-z_index = 3
+z_index = -5
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -218,6 +223,30 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "-1 Life"
 script = ExtResource("10_7s3r2")
+
+[node name="Health" type="HBoxContainer" parent="UI" unique_id=1467449635]
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="place" type="TextureRect" parent="UI/Health" unique_id=7727092]
+visible = false
+modulate = Color(1, 1, 1, 0.38431373)
+z_index = -15
+layout_mode = 2
+texture = SubResource("GradientTexture1D_lml6s")
+expand_mode = 2
 
 [node name="Timer" type="Timer" parent="." unique_id=88183784]
 autostart = true
@@ -332,7 +361,7 @@ autoplay = true
 parameters/looping = true
 
 [node name="Cover" type="Polygon2D" parent="." unique_id=1403644621]
-modulate = Color(1, 1, 1, 0)
+visible = false
 z_index = 50
 position = Vector2(-493, -270)
 scale = Vector2(1.5, 1.5)

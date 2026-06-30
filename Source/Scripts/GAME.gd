@@ -448,6 +448,8 @@ func revealCell(cellCoords: Vector2i, shouldCheckWin := true) -> void:
 
 		if cells[idx] == 0 and not gameOver:
 			if not gameOver:
+				bombSound.pitch_scale = randf_range(0.9, 1.1)
+				bombSound.play()
 				GD.lives -= 1
 			return
 
@@ -588,13 +590,10 @@ func _on_timer_timeout() -> void:
 		combo = 0
 
 func _process(_dt: float) -> void:
-	if GD.lives <= 0:
-		GD.lives = 100
+	if GD.lives <= 0 and not gameOver:
+		GD.lives = 0
 		gameOver = true
 		GD.gameRound = 0
-
-		bombSound.pitch_scale = randf_range(0.9, 1.1)
-		bombSound.play()
 
 		flashScreen()
 		deathShake()

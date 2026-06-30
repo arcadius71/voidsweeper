@@ -11,6 +11,14 @@ var idlepoint := position
 var idlenode: Node2D = null
 var idlereset := false
 
+func _ready():
+	var screen_size := get_viewport_rect().size
+	idlepoint = Vector2(randi_range(80,screen_size.x - 80),randi_range(40,screen_size.y - 40))
+	
+	if idlenode:
+		idlenode.queue_free()
+	idlenode = Node2D.new()
+
 func _process(dt: float) -> void:
 	circle.rotation += 0.4 * dt
 	if movement == "idle":
@@ -76,9 +84,14 @@ func _process(dt: float) -> void:
 			shork.rotation = lerp_angle(shork.rotation, idlenode.rotation, .03)
 	if movement == "dashing":
 		if not idlereset:
+			#$Dash.play()
 			var screen_size := get_viewport_rect().size
 			idlepoint = Vector2(randi_range(80,screen_size.x - 80),randi_range(40,screen_size.y - 40))
 			idlereset = true
 		pass # anim stuff
 	if movement == "tired":
 		pass # anim stuff
+
+
+func _on_mouse_entered() -> void:
+	GD.lives -= 1

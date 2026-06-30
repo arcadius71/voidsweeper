@@ -20,10 +20,10 @@ var Biomes: Dictionary = { # Unimplemented
 	},
 }
 
-#func _ready() -> void:
-	#for enemy_name in Enemies.keys():
-		#var path = Enemies[enemy_name]["Path"]
-		#Enemies[enemy_name]["Scene"] = load(path)
+func _ready() -> void:
+	for enemy_name in Enemies.keys():
+		var path = Enemies[enemy_name]["Path"]
+		Enemies[enemy_name]["Scene"] = load(path)
 
 
 # Enemy Utility Functions

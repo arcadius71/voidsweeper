@@ -21,10 +21,11 @@ boot_splash/minimum_display_time=100
 
 [autoload]
 
-Cursor="*uid://cog8pq4t0til4"
+Cursor="uid://cog8pq4t0til4"
 GD="*uid://oatqkjdbr16c"
 GI="*uid://557n8tmvg7c8"
-Polygon2d="*uid://d43w10jr085m"
+Polygon2d="uid://d43w10jr085m"
+g_settings="*uid://dignc1nhusnjm"
 
 [display]
 
@@ -33,7 +34,6 @@ window/size/viewport_height=1080
 window/size/mode=4
 window/size/transparent=true
 window/stretch/mode="canvas_items"
-window/per_pixel_transparency/allowed=true
 
 [input]
 

@@ -1,8 +1,6 @@
-res://Source/main_menu.tscn
-res://shaders/textimation.gdshader
+res://Source/Global/settings.gd
+res://Source/minesweeper.tscn
 res://shaders/outline.gdshader
 res://shaders/ripple.gdshader
-res://Source/Scripts/main_menu.gd
-res://Source/minesweeper.tscn
-res://Source/minesweepertrans.gd
-res://Source/Global/GameInfo.gd
+res://shaders/textimation.gdshader
+res://Source/ENEMY_GreatWhite.gd

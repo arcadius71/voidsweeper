@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://dnoblxxg0waf"]
 
 [ext_resource type="Texture2D" uid="uid://c50d8j81evo34" path="res://Assets/Images/greatwhiteshork.png" id="1_bd18s"]
-[ext_resource type="Script" uid="uid://crkfngwaukvuo" path="res://Source/Scripts/ENEMY_GreatWhite.gd" id="2_8d77i"]
+[ext_resource type="Script" uid="uid://crkfngwaukvuo" path="res://Source/ENEMY_GreatWhite.gd" id="2_8d77i"]
 [ext_resource type="Texture2D" uid="uid://0mx3bmjqr7io" path="res://Assets/Images/dottedcircle.png" id="3_8d77i"]
 [ext_resource type="Texture2D" uid="uid://biysg1g1t6gje" path="res://Assets/Images/warning.png" id="3_wnr5f"]
 [ext_resource type="Shader" uid="uid://cn5ykduq2uhp1" path="res://shaders/textimation.gdshader" id="4_15n3e"]
 [ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="5_2ocfs"]
+[ext_resource type="AudioStream" uid="uid://dv02okxmvi68f" path="res://Assets/Audio/SharkGrowl.mp3" id="7_2ocfs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lml6s"]
 size = Vector2(42, 14)
@@ -19,6 +20,8 @@ shader_parameter/noise = ExtResource("5_2ocfs")
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=1731967057]
 position = Vector2(506, 355)
+collision_priority = 16.0
+input_pickable = true
 script = ExtResource("2_8d77i")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=2061227375]
@@ -34,10 +37,22 @@ texture = ExtResource("3_wnr5f")
 root_node = NodePath("../Sprite")
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=949978050]
+scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_lml6s")
+one_way_collision_margin = 0.0
+one_way_collision_direction = Vector2(0, -1)
 debug_color = Color(0.83005625, 0.3120802, 0.6189874, 0.41960785)
 
 [node name="Circle" type="Sprite2D" parent="." unique_id=739792929]
 material = SubResource("ShaderMaterial_wobx0")
 scale = Vector2(3, 3)
 texture = ExtResource("3_8d77i")
+
+[node name="Dash" type="AudioStreamPlayer2D" parent="." unique_id=552559935]
+rotation = -1.6139826
+stream = ExtResource("7_2ocfs")
+attenuation = 0.4829668
+max_polyphony = 3
+panning_strength = 0.4
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
