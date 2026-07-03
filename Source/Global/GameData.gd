@@ -5,27 +5,33 @@ const SAVE_PATH := "user://savegame.save"
 var gameRound := 0
 var depth := 0
 var lives := 3 # In the future be 3
+
 var CELL_ROWS := 5
 var CELL_COLUMNS := 5
 var MINE_COUNT := 3
-var curChapt := 0
-var lastround := 0
-var gameOver := false
-var loss := false
 
 var currentCells: Array[int] = []
 var revealedCells: Array[bool] = []
 var flaggedCells: Array[bool] = []
 
+var ShopState := "E"
+var enemy_items := []
+var shop_items := []
+var bait_items := []
+var selected_enemy := {}
+var selected_items := {}
+
 var minesPlaced = false
 var fromcontinue = false
 
+var owned_baits := []
+var owned_items := []
 var enemies := []
 var Biome := "Base"
+var State := "G"
 var gameTime := 0
 
 func _ready() -> void:
-	print(ProjectSettings.globalize_path("user://savegame.save"))
 	loadData()
 
 func saveData() -> void:
@@ -37,14 +43,22 @@ func saveData() -> void:
 	var data := {
 		"gameRound": gameRound,
 		"depth": depth,
+		"gameTime": gameTime,
+		"lives": lives,
+		
 		"currentCells": currentCells,
 		"revealedCells": revealedCells,
 		"flaggedCells": flaggedCells,
 		"minesPlaced": minesPlaced,
+		
+		"enemy_items" : enemy_items,
+		"shop_items" : shop_items,
+		"bait_items" : bait_items,
+		
 		"enemies": enemies,
+		"baits" : owned_baits,
+		
 		"Biome": Biome,
-		"gameTime": gameTime,
-		"lives": lives,
 	}
 
 	save_file.store_line(JSON.stringify(data))
@@ -85,13 +99,14 @@ func loadData() -> bool:
 		flaggedCells.append(bool(v))
 
 	minesPlaced = parsed.get("minesPlaced", false)
-	#enemies = parsed.get("enemies", [])
-	#Biome = parsed.get("Biome", "Base")
-	#pastBiomes = parsed.get("pastBiomes", ["Base"])
+	
+	enemies = parsed.get("enemies", [])
+	owned_baits = parsed.get("baits", [])
+	
 	gameTime = parsed.get("gameTime", 0)
 	lives = parsed.get("lives", 1)
-	
-	print(gameRound, " <round> ", depth, " <depth> ", currentCells, " <cells> ", revealedCells, " <revCells> ", flaggedCells, " <flagCells> ", minesPlaced, " <mineplaced>")
+	#Biome = parsed.get("Biome", "Base")
+	#pastBiomes = parsed.get("pastBiomes", ["Base"])
 	
 	return true
 
@@ -105,9 +120,7 @@ func deleteSaveFile() -> void:
 func resetData() -> void:
 	gameRound = 0
 	depth = 0
-	lives = 3 # In the future be 3
-	gameOver = false
-	loss = false
+	lives = 3
 
 	currentCells = []
 	revealedCells = []
@@ -116,8 +129,14 @@ func resetData() -> void:
 	minesPlaced = false
 	fromcontinue = false
 
+	for enemy in enemies:
+		if typeof(enemy) != 4:
+			enemy.queue_free()
 	enemies = []
+	owned_baits = []
 	Biome = "Base"
+	State = "G"
+	ShopState = "E"
 	gameTime = 0
 	#if Bool:
 	saveData() # gotta save so u cant just go back to old save

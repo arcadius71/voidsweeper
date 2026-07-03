@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://pk0en3c7pwui"]
 
-[ext_resource type="Script" uid="uid://dq54abbs0p7fe" path="res://Source/minesweepertrans.gd" id="1_lycl2"]
 [ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="1_o5st7"]
 [ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://Assets/Images/asdkj.jpg" id="2_sxvcx"]
 [ext_resource type="Script" uid="uid://bng1nyt2o3t8h" path="res://Source/Scripts/GAME.gd" id="2_xrf8k"]
@@ -11,13 +10,14 @@
 [ext_resource type="AudioStream" uid="uid://dgisuer44byc7" path="res://Assets/Audio/win.wav" id="8_sxvcx"]
 [ext_resource type="Texture2D" uid="uid://dmbkjmh2g4ypf" path="res://Assets/Images/BoxVignette.png" id="9_n1nwu"]
 [ext_resource type="Script" uid="uid://c5y3xebeonvut" path="res://Source/Scripts/-1life.gd" id="10_7s3r2"]
-[ext_resource type="PackedScene" uid="uid://ksi6cd8hruid" path="res://Source/MiscScenes/FakeSweeper.tscn" id="10_32ld8"]
 [ext_resource type="Shader" uid="uid://cn5ykduq2uhp1" path="res://shaders/textimation.gdshader" id="11_8dtoh"]
 [ext_resource type="Script" uid="uid://c3jmdbsq81nsw" path="res://Source/UIManager.gd" id="11_wobx0"]
 [ext_resource type="FontFile" uid="uid://dlvdd0jts0q5b" path="res://Assets/Misc/Boiled Pasta.ttf" id="12_s37xm"]
 [ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="12_vso7h"]
 [ext_resource type="Script" uid="uid://cowqy7l2yu0fj" path="res://Source/Scripts/DepthEffects.gd" id="14_vso7h"]
 [ext_resource type="Script" uid="uid://l2hih7fl74h4" path="res://Source/ShopUI.gd" id="16_kxm63"]
+[ext_resource type="FontFile" uid="uid://dv84er2r83r5b" path="res://Assets/Misc/Pixelout.ttf" id="17_p5wao"]
+[ext_resource type="Texture2D" uid="uid://c50d8j81evo34" path="res://Assets/Images/greatwhiteshork.png" id="18_7s3r2"]
 [ext_resource type="AudioStream" uid="uid://k0do0fa5b372" path="res://Assets/Audio/OceanHome.MP3" id="18_p5wao"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kjjcx"]
@@ -76,13 +76,20 @@ texture = SubResource("CompressedTexture2D_gcwbd")
 [sub_resource type="TileSet" id="TileSet_o5st7"]
 sources/0 = SubResource("TileSetAtlasSource_nlm7j")
 
-[node name="Node2D" type="Node2D" unique_id=1723676746]
+[sub_resource type="Gradient" id="Gradient_p5wao"]
+offsets = PackedFloat32Array(0, 0.7714286)
+colors = PackedColorArray(0, 0, 0.19215687, 0.5803922, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lml6s"]
+gradient = SubResource("Gradient_p5wao")
+
+[node name="Main" type="Node2D" unique_id=1723676746]
 z_index = -5
-script = ExtResource("1_lycl2")
+script = ExtResource("2_xrf8k")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1316698384]
+[node name="Flashes" type="CanvasLayer" parent="." unique_id=1316698384]
 
-[node name="FlashRect" type="ColorRect" parent="CanvasLayer" unique_id=1149745050]
+[node name="FlashRect" type="ColorRect" parent="Flashes" unique_id=1149745050]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -91,7 +98,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0, 0.23529412, 0)
 
-[node name="FlashRect2" type="ColorRect" parent="CanvasLayer" unique_id=386326744]
+[node name="FlashRect2" type="ColorRect" parent="Flashes" unique_id=386326744]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -262,7 +269,6 @@ z_index = -1
 position = Vector2(960, 540)
 scale = Vector2(4, 4)
 tile_set = SubResource("TileSet_o5st7")
-script = ExtResource("2_xrf8k")
 
 [node name="ClickSound" type="AudioStreamPlayer2D" parent="Minesweeper/big sweep" unique_id=1402951411]
 stream = ExtResource("3_xrf8k")
@@ -288,10 +294,6 @@ attenuation = 0.0
 max_polyphony = 5
 panning_strength = 0.0
 
-[node name="FakeSweeper" parent="Minesweeper" unique_id=1753996303 instance=ExtResource("10_32ld8")]
-visible = false
-position = Vector2(801, 381)
-
 [node name="StoredMaps" type="Node2D" parent="Minesweeper" unique_id=98127650]
 
 [node name="Checkpoint" type="Node2D" parent="." unique_id=1716325646]
@@ -307,6 +309,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_stretch_ratio = 0.0
 mouse_filter = 2
 script = ExtResource("16_kxm63")
 
@@ -318,9 +321,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -64.0
-offset_top = -164.0
+offset_top = -274.0
 offset_right = 64.0
-offset_bottom = -36.0
+offset_bottom = -146.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("3_h640s")
@@ -332,10 +335,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -214.0
-offset_top = 36.0
-offset_right = -86.0
-offset_bottom = 164.0
+offset_left = -264.0
+offset_top = 136.0
+offset_right = -136.0
+offset_bottom = 264.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("3_h640s")
@@ -347,13 +350,74 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 86.0
-offset_top = 36.0
-offset_right = 214.0
-offset_bottom = 164.0
+offset_left = 136.0
+offset_top = 136.0
+offset_right = 264.0
+offset_bottom = 264.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("3_h640s")
+
+[node name="Title" type="RichTextLabel" parent="Checkpoint/SHOPUI" unique_id=1610386663]
+clip_children = 2
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -80.0
+offset_right = 500.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("17_p5wao")
+theme_override_font_sizes/normal_font_size = 180
+text = "ENEMIES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Checkpoint/SHOPUI/Title" unique_id=450680327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 200.0
+offset_right = -800.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+texture = SubResource("GradientTexture2D_lml6s")
+
+[node name="holder" type="HBoxContainer" parent="Checkpoint/SHOPUI" unique_id=928966115]
+modulate = Color(1, 1, 1, 0.63529414)
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -150.0
+offset_right = 450.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+alignment = 1
+
+[node name="place" type="TextureRect" parent="Checkpoint/SHOPUI/holder" unique_id=1577362526]
+visible = false
+layout_mode = 2
+texture = ExtResource("18_7s3r2")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="Theme" type="AudioStreamPlayer" parent="." unique_id=1226246685]
 stream = ExtResource("18_p5wao")
@@ -369,4 +433,7 @@ color = Color(0.015686275, 0.015686275, 0.043137256, 1)
 polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
 
 [connection signal="pressed" from="UI/Button" to="UI" method="_return_MainMenu"]
-[connection signal="timeout" from="Timer" to="Minesweeper/big sweep" method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Checkpoint/SHOPUI/Item2" to="." method="item_2_activated"]
+[connection signal="pressed" from="Checkpoint/SHOPUI/Item1" to="." method="item_1_activated"]
+[connection signal="pressed" from="Checkpoint/SHOPUI/Item3" to="." method="item_3_activated"]

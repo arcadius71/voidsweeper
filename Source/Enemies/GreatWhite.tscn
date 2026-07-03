@@ -19,7 +19,7 @@ shader_parameter/fps = 16.0
 shader_parameter/noise = ExtResource("5_2ocfs")
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=1731967057]
-position = Vector2(506, 355)
+position = Vector2(978, -319)
 collision_priority = 16.0
 input_pickable = true
 script = ExtResource("2_8d77i")

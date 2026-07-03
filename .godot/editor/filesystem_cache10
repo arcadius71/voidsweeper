@@ -1,9 +1,10 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1782800354
+::res://::1783056138
 icon.svg::CompressedTexture2D::5350258928295765089::1782391076::1782391100::1::::<><><>0<>0<>1a7f51e23b65f078d4e976bd48fac6fe<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 UpdateLog.gd::GDScript::6794541246647021556::1782737134::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://Assets/::1782474778
-::res://Assets/Audio/::1782738484
+::res://Assets/Audio/::1782904817
+chomp.wav::AudioStreamWAV::825732450912776439::1782904806::1782904817::1::::<><><>0<>0<>34f9d2c0b2e414731f4d84bc85d0df43<>res://.godot/imported/chomp.wav-38e49acaee711591f6e4d6156530f52e.sample::
 espial.mp3::AudioStreamMP3::5050578319467485472::1782544834::1782544834::1::::<><><>0<>0<>4ab7aa05962bf71751bf034ea326ce72<>res://.godot/imported/espial.mp3-e13b2e57eb29507dcbd175b1bd553cf2.mp3str::
 explosion.wav::AudioStreamWAV::4135885569700913245::1782391076::1782392679::1::::<><><>0<>0<>fe8579e66673da72b00b8fd310aa3f1b<>res://.godot/imported/explosion.wav-ed2836e73a06d9a8478f77e672d26e94.sample::
 flag.wav::AudioStreamWAV::3514093919081955275::1782391076::1782392679::1::::<><><>0<>0<>bb2a7780da4077b17e67901c12565f95<>res://.godot/imported/flag.wav-b3b3b0779180f42c97d184562cc3c1f5.sample::
@@ -32,34 +33,37 @@ thelogso.png::CompressedTexture2D::8754031495761907556::1782391076::1782392721::
 Tiles.png::CompressedTexture2D::5296379022648942624::1782391076::1782392721::1::::<><><>0<>0<>416544ef2a18df71855768244b5d9823<>res://.godot/imported/Tiles.png-c820e91d141b77f4becce799451aef25.ctex::
 Untitled.jpg::CompressedTexture2D::6664318342294038369::1782391076::1782392721::1::::<><><>0<>0<>20ad50101266730e0434f16beffc2bf8<>res://.godot/imported/Untitled.jpg-74ca84fa054646d33c851ddd94df170e.ctex::
 warning.png::CompressedTexture2D::2998581495611887798::1782527144::1782527145::1::::<><><>0<>0<>88d2ee54ffb1293fe47a1a770202060a<>res://.godot/imported/warning.png-566deb866017c6cf4e124514252f182a.ctex::
-::res://Assets/Misc/::1782474779
+::res://Assets/Misc/::1782900556
 Boiled Pasta.ttf::FontFile::7974880100168251333::1782389197::1782474779::1::::<><><>0<>0<>a504f4df8ddf6707aa402acc8abd8fd3<>res://.godot/imported/Boiled Pasta.ttf-eeb518c2bbe8b736b5df286ae09b1e2f.fontdata::
-::res://shaders/::1782737062
-outline.gdshader::Shader::927109409041261220::1782737062::0::1::::<><><>0<>0<><>::
-ripple.gdshader::Shader::5335260331888700460::1782737062::0::1::::<><><>0<>0<><>::
-textimation.gdshader::Shader::5748702922297841796::1782737062::0::1::::<><><>0<>0<><>::
-::res://Source/::1782738650
-ENEMY_GreatWhite.gd::GDScript::5987022636210889114::1782738650::0::1::::<>StaticBody2D<><>0<>0<><>::
+Pixelout.ttf::FontFile::8703121104752097041::1705929405::1782898726::1::::<><><>0<>0<>9771b6941a1c18c322950ee4d9d1483d<>res://.godot/imported/Pixelout.ttf-3be873a66967ec2744fcd846534ddf06.fontdata::
+Stonckarish.otf::FontFile::6055504988031869693::1782900435::1782900556::1::::<><><>0<>0<>7de92f99bf6e260bd77e606ade0d94ae<>res://.godot/imported/Stonckarish.otf-a4cb54bb4c4f3de72b2ffc781d34d6e2.fontdata::
+::res://shaders/::1783031221
+outline.gdshader::Shader::927109409041261220::1783031221::0::1::::<><><>0<>0<><>::
+ripple.gdshader::Shader::5335260331888700460::1783031221::0::1::::<><><>0<>0<><>::
+textimation.gdshader::Shader::5748702922297841796::1783031221::0::1::::<><><>0<>0<><>::
+::res://Source/::1783031241
+ENEMY_GreatWhite.gd::GDScript::5987022636210889114::1782800439::0::1::::<>StaticBody2D<><>0<>0<><>::
 intermission.tscn::PackedScene::6935350914868351406::1782391076::0::1::::<><><>0<>0<><>::
 main_menu.tscn::PackedScene::1901331390445040822::1782736456::0::1::::<><><>0<>0<><>::uid://b6flxrhngqdjk::::res://Source/Scripts/main_menu.gd<>uid://summdij8sqij::::res://Assets/Audio/OceanWaves.mp3<>uid://nhdmeepg25em::::res://shaders/outline.gdshader<>uid://82w767wdgab3::::res://Assets/Images/asdkj.jpg<>uid://dwyrvco4f4l4g::::res://Assets/Images/thelogso.png<>uid://htgabjnwj3ns::::res://Assets/Images/Textless.png<>uid://buiatgtlus7xr::::res://Source/Scripts/MoveFromCursor.gd<>uid://dm8pslkmyfogb::::res://Assets/Images/TextNoGrad.png<>uid://dgamrcj6tw12b::::res://Assets/Images/SelectionBox.png<>uid://dmbkjmh2g4ypf::::res://Assets/Images/BoxVignette.png<>uid://ciao7twdvvgq3::::res://shaders/ripple.gdshader<>uid://cny4u13iwpmuv::::res://Assets/Images/IsoTiles.png<>uid://cd7sj02fbi25i::::res://Assets/Audio/espial.mp3<>uid://cn5ykduq2uhp1::::res://shaders/textimation.gdshader<>uid://c6vvm0vgm7nfl::::res://Assets/Images/noise.jpg<>uid://fvegbaorr5ec::::res://Assets/Audio/winreverb.wav<>uid://dqiyiablmsbs1::::res://Assets/Audio/menuClick.wav
-minesweeper.tscn::PackedScene::1075002226298189504::1782737397::0::1::::<><><>0<>0<><>::uid://dq54abbs0p7fe::::res://Source/minesweepertrans.gd<>uid://ciao7twdvvgq3::::res://shaders/ripple.gdshader<>uid://82w767wdgab3::::res://Assets/Images/asdkj.jpg<>uid://bng1nyt2o3t8h::::res://Source/Scripts/GAME.gd<>uid://cihx8ogt1qrmf::::res://icon.svg<>uid://bqciu4ek5410j::::res://Assets/Audio/flag.wav<>uid://56oxycwtxw50::::res://Assets/Audio/reveal.wav<>uid://by6powk40f65n::::res://Assets/Audio/explosion.wav<>uid://dgisuer44byc7::::res://Assets/Audio/win.wav<>uid://dmbkjmh2g4ypf::::res://Assets/Images/BoxVignette.png<>uid://c5y3xebeonvut::::res://Source/Scripts/-1life.gd<>uid://ksi6cd8hruid::::res://Source/MiscScenes/FakeSweeper.tscn<>uid://cn5ykduq2uhp1::::res://shaders/textimation.gdshader<>uid://dnoblxxg0waf::::res://Source/Enemies/GreatWhite.tscn<>uid://c3jmdbsq81nsw::::res://Source/UIManager.gd<>uid://dlvdd0jts0q5b::::res://Assets/Misc/Boiled Pasta.ttf<>uid://c6vvm0vgm7nfl::::res://Assets/Images/noise.jpg<>uid://cowqy7l2yu0fj::::res://Source/Scripts/DepthEffects.gd<>uid://l2hih7fl74h4::::res://Source/ShopUI.gd<>uid://k0do0fa5b372::::res://Assets/Audio/OceanHome.MP3
+minesweeper.tscn::PackedScene::1075002226298189504::1783031241::0::1::::<><><>0<>0<><>::uid://ciao7twdvvgq3::::res://shaders/ripple.gdshader<>uid://82w767wdgab3::::res://Assets/Images/asdkj.jpg<>uid://bng1nyt2o3t8h::::res://Source/Scripts/GAME.gd<>uid://cihx8ogt1qrmf::::res://icon.svg<>uid://bqciu4ek5410j::::res://Assets/Audio/flag.wav<>uid://56oxycwtxw50::::res://Assets/Audio/reveal.wav<>uid://by6powk40f65n::::res://Assets/Audio/explosion.wav<>uid://dgisuer44byc7::::res://Assets/Audio/win.wav<>uid://dmbkjmh2g4ypf::::res://Assets/Images/BoxVignette.png<>uid://c5y3xebeonvut::::res://Source/Scripts/-1life.gd<>uid://cn5ykduq2uhp1::::res://shaders/textimation.gdshader<>uid://c3jmdbsq81nsw::::res://Source/UIManager.gd<>uid://dlvdd0jts0q5b::::res://Assets/Misc/Boiled Pasta.ttf<>uid://c6vvm0vgm7nfl::::res://Assets/Images/noise.jpg<>uid://cowqy7l2yu0fj::::res://Source/Scripts/DepthEffects.gd<>uid://l2hih7fl74h4::::res://Source/ShopUI.gd<>uid://dv84er2r83r5b::::res://Assets/Misc/Pixelout.ttf<>uid://k0do0fa5b372::::res://Assets/Audio/OceanHome.MP3
 minesweepertrans.gd::GDScript::8345975729619869366::1782736870::0::1::::<>Node2D<><>0<>0<><>::
-ShopUI.gd::GDScript::828255202018935247::1782565511::0::1::::<>Control<><>0<>0<><>::
+ShopUI.gd::GDScript::828255202018935247::1782898807::0::1::::<>Control<><>0<>0<><>::
 UIManager.gd::GDScript::6757442431434492174::1782734933::0::1::::<>Control<><>0<>0<><>::
 ::res://Source/Enemies/::1782738747
 GreatWhite.tscn::PackedScene::238255879750903589::1782738747::0::1::::<><><>0<>0<><>::uid://c50d8j81evo34::::res://Assets/Images/greatwhiteshork.png<>uid://crkfngwaukvuo::::res://Source/ENEMY_GreatWhite.gd<>uid://0mx3bmjqr7io::::res://Assets/Images/dottedcircle.png<>uid://biysg1g1t6gje::::res://Assets/Images/warning.png<>uid://cn5ykduq2uhp1::::res://shaders/textimation.gdshader<>uid://c6vvm0vgm7nfl::::res://Assets/Images/noise.jpg<>uid://dv02okxmvi68f::::res://Assets/Audio/SharkGrowl.mp3
-::res://Source/Global/::1782797497
+::res://Source/Global/::1782992438
 cursor.gd::GDScript::5769902778583249147::1782392850::0::1::::<>Node2D<><>0<>0<><>::
-GameData.gd::GDScript::983826545772577600::1782797479::0::1::::<>Node<><>0<>0<><>::
-GameInfo.gd::GDScript::2169564564047455013::1782724300::0::1::::<>Node<><>0<>0<><>::
-polygon_2d.tscn::PackedScene::272174253705071812::1782735971::0::1::::<><><>0<>0<><>::uid://dbxhhfkr0jlv4::::res://Source/Scripts/LoadIn.gd<>uid://cn5ykduq2uhp1::::res://shaders/textimation.gdshader<>uid://dlvdd0jts0q5b::::res://Assets/Misc/Boiled Pasta.ttf<>uid://c6vvm0vgm7nfl::::res://Assets/Images/noise.jpg<>uid://dy7oc0g4s8sap::::res://Assets/Images/archead.png<>uid://dsyqlsi5v7fk::::res://Assets/Images/Bitter.png
-settings.gd::GDScript::7733953345236753378::1782797497::0::1::::<>Node<><>0<>0<><>::
+GameData.gd::GDScript::983826545772577600::1782992438::0::1::::<>Node<><>0<>0<><>::
+GameInfo.gd::GDScript::2169564564047455013::1782991579::0::1::::<>Node<><>0<>0<><>::
+GlobalFuncs.gd::GDScript::664014056354259169::1782897246::0::1::::<>Node<><>0<>0<><>::
+polygon_2d.tscn::PackedScene::272174253705071812::1782905294::0::1::::<><><>0<>0<><>::uid://dbxhhfkr0jlv4::::res://Source/Scripts/LoadIn.gd<>uid://cn5ykduq2uhp1::::res://shaders/textimation.gdshader<>uid://dlvdd0jts0q5b::::res://Assets/Misc/Boiled Pasta.ttf<>uid://c6vvm0vgm7nfl::::res://Assets/Images/noise.jpg<>uid://dy7oc0g4s8sap::::res://Assets/Images/archead.png<>uid://dsyqlsi5v7fk::::res://Assets/Images/Bitter.png
+settings.gd::GDScript::7733953345236753378::1782808456::0::1::::<>Node<><>0<>0<><>::
 ::res://Source/MiscScenes/::1782737365
 FakeSweeper.tscn::PackedScene::739588442697111739::1782478002::0::1::::<><><>0<>0<><>::uid://56oxycwtxw50::::res://Assets/Audio/reveal.wav<>uid://bqciu4ek5410j::::res://Assets/Audio/flag.wav<>uid://by6powk40f65n::::res://Assets/Audio/explosion.wav<>uid://dgisuer44byc7::::res://Assets/Audio/win.wav
-::res://Source/Scripts/::1782737365
+::res://Source/Scripts/::1783031242
 -1life.gd::GDScript::6929793103521073175::1782710845::0::1::::<>Button<><>0<>0<><>::
 DepthEffects.gd::GDScript::5801917518845648343::1782706914::0::1::::<>CanvasModulate<><>0<>0<><>::
-GAME.gd::GDScript::3312865065802848533::1782736619::0::1::::<>TileMapLayer<><>0<>0<><>::
+GAME.gd::GDScript::3312865065802848533::1783031241::0::1::::<>Node2D<><>0<>0<><>::
 LoadIn.gd::GDScript::7277369381438382603::1782736489::0::1::::<>Polygon2D<><>0<>0<><>::
 main_menu.gd::GDScript::4573306589732542088::1782735736::0::1::::<>Node2D<><>0<>0<><>::
 MoveFromCursor.gd::GDScript::3806746853589066383::1782458583::0::1::::<>Sprite2D<><>0<>0<><>::

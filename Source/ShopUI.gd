@@ -19,7 +19,7 @@ func _get_base_position(wobbler) -> Vector2:
 
 func _process(delta: float) -> void:
 	t += delta
-	for wobbler: TextureButton in %SHOPUI.get_children():
+	for wobbler in %SHOPUI.get_children():
 		var lt = t + _get_random_offset(wobbler)
 		var pos = _get_base_position(wobbler)  # always the SAME fixed point
 

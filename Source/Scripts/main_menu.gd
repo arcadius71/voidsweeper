@@ -17,7 +17,7 @@ func _on_start_pressed() -> void:
 		tween.set_parallel(true)
 		tween.tween_property($Cover, "modulate:a", 1, .4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 		tween.tween_property($Theme, "volume_db", -80, 1)
-		tween.tween_property($Wave, "volume_db", -80, .6)
+		tween.tween_property($Waves, "volume_db", -80, .6)
 		play.play()
 		youreTrans = true
 		await get_tree().create_timer(1).timeout
