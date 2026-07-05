@@ -26,12 +26,13 @@ var Baits: Dictionary = {
 			"Depth": 0,
 		},
 		"Rarity": "Common",
-		"Desc": "mineMult + .2, -1 Size",
+		"Desc": "1.2x Mines, -1 Size, 1.5x money",
 		"Effects": func():
 			return {
-				mineMult = .2,
-				sizex = 1,
-				sizey = 1,
+				mineMult = 0.2,
+				sizex = -1,
+				sizey = -1,
+				cashMult = .5,
 			}, # Comma is for the func not the return
 	},
 }
@@ -59,12 +60,12 @@ var Enemies: Dictionary = {
 }
 
 const MODIFIER_CONFIG := {
-	"mineAdd":  { "default": 0, "op": "add"  }, # op = operator
-	"mineMult": { "default": 1, "op": "mult" },
-	"cashAdd":  { "default": 0, "op": "add"  },
-	"cashMult": { "default": 1, "op": "mult" },
-	"sizex":    { "default": 1, "op": "mult" },
-	"sizey":    { "default": 1, "op": "mult" },
+	"mineAdd":  { "default": 0}, # op = operator
+	"mineMult": { "default": 1},
+	"cashAdd":  { "default": 0},
+	"cashMult": { "default": 1},
+	"sizex":    { "default": 0},
+	"sizey":    { "default": 0},
 }
 
 
@@ -91,7 +92,7 @@ func Calc() -> Dictionary:
 			if effects == null:
 				continue
 			for key in effects.keys():
-				_apply(result, key, effects[key])
+				result[key] += effects[key]
 	return result
 
 func wait(t):
@@ -146,14 +147,3 @@ func _infer_op(key: String) -> String:
 	if key.ends_with("Mult") or key.begins_with("size"):
 		return "mult"
 	return "add"
-
-func _apply(result: Dictionary, key: String, value) -> void:
-	if not result.has(key):
-		result[key] = 1 if _infer_op(key) == "mult" else 0
-
-	match _infer_op(key):
-		"mult":
-			result[key] *= value
-		_:
-			result[key] += value
-			

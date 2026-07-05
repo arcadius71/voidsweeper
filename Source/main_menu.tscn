@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://htgabjnwj3ns" path="res://Assets/Images/Textless.png" id="5_mkbft"]
 [ext_resource type="Script" uid="uid://buiatgtlus7xr" path="res://Source/Scripts/MoveFromCursor.gd" id="5_sf432"]
 [ext_resource type="Texture2D" uid="uid://dm8pslkmyfogb" path="res://Assets/Images/TextNoGrad.png" id="6_sf432"]
-[ext_resource type="Texture2D" uid="uid://dgamrcj6tw12b" path="res://Assets/Images/SelectionBox.png" id="7_ljrqp"]
 [ext_resource type="Texture2D" uid="uid://dmbkjmh2g4ypf" path="res://Assets/Images/BoxVignette.png" id="10_mkbft"]
 [ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="10_uv2hk"]
 [ext_resource type="Texture2D" uid="uid://cny4u13iwpmuv" path="res://Assets/Images/IsoTiles.png" id="11_328ab"]
@@ -139,14 +138,6 @@ position = Vector2(207, 490.32367)
 texture = ExtResource("6_sf432")
 offset = Vector2(0, -245)
 hframes = 2
-
-[node name="Selection" type="TextureRect" parent="Frame" unique_id=2028953581]
-layout_mode = 0
-offset_top = 111.765
-offset_right = 408.0
-offset_bottom = 146.765
-texture = ExtResource("7_ljrqp")
-expand_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=223868707]
 z_index = 3

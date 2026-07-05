@@ -264,10 +264,15 @@ func completeRestart():
 	depth_label.text = "Depth: 0"
 
 func resetGame() -> void:
+	var mods = GF.Calc()
+	print(mods, GD.owned_baits)
+	
+	GD.points += GD.MINE_COUNT * mods.cashMult + mods.cashAdd
+	
 	var Round = GD.gameRound
 	var chapt = floori(Round/5)
-	var low = 3 + floor(Round / 6)
-	GD.MINE_COUNT = randi_range(clamp(low,1,999), clamp(low * 1.2,2,999))
+	var low = 3 + floor(Round / 6) * mods.mineMult
+	GD.MINE_COUNT = randi_range(clamp(low,1,999), clamp(low * 1.2,2,999)) + mods.mineAdd
 	
 	board.modulate.a = 1
 
@@ -285,8 +290,8 @@ func resetGame() -> void:
 		depth_label.text = "Depth: %d" % value
 	, start_depth, end_depth, 1.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 
-	GD.CELL_ROWS = floori(Round/8) + 5
-	GD.CELL_COLUMNS = floori(Round/8) + 5
+	GD.CELL_ROWS = floori(Round/8) + 5 + mods.sizex
+	GD.CELL_COLUMNS = floori(Round/8) + 5 + mods.sizey
 	setUpBoard()
 	repositionBoard()
 	GD.saveData()
@@ -420,6 +425,7 @@ func startShop():
 	if isShopStage(GD.gameRound/5) or GD.State == "S":
 		gameOver = true
 		GD.State = "S"
+		%SHOPUI.get_node("skip").visible = false
 		Title.text = "ENEMIES"
 		Title.self_modulate = Color("ff52b4")
 		GD.ShopState = GD.ShopState if GD.ShopState != null else "E"
@@ -455,8 +461,10 @@ func pick_shop_item(index: int) -> void:
 	if GD.State == "S":
 		match GD.ShopState:
 			"E":
-				GD.selected_enemy = GI.Enemies[GD.enemy_items[index]]
+				GD.selected_enemy = GD.enemy_items[index]
 				GD.ShopState = "I"
+				%SHOPUI.get_node("skip").visible = true
+				%SHOPUI.get_node("skip").text = "Continue"
 				Title.text = "ITEMS"
 				Title.self_modulate = Color("7899ff")
 			"I":
@@ -464,13 +472,14 @@ func pick_shop_item(index: int) -> void:
 				GD.selected_items = GI.Items[GD.shop_items[index]]
 				GD.ShopState = "B"
 				Title.text = "BAITS"
+				%SHOPUI.get_node("skip").text = "Skip"
 				Title.self_modulate = Color("00ffa3")
 			"B":
-				GD.owned_baits.append(GI.Baits[GD.bait_items[index]])
-				
-				var en = GD.selected_enemy["Scene"].instantiate()
-				GD.enemies.append(en)
-				add_child(en)
+				GD.owned_baits.append(GD.bait_items[index])
+				print(GD.owned_baits)
+				GD.enemies.append(GD.selected_enemy)
+				add_child(GI.Enemies[GD.selected_enemy]["Scene"].instantiate())
+				%SHOPUI.get_node("skip").visible = false
 				
 				for item in shopitems.get_children():
 					if item.name != "place":
@@ -487,6 +496,25 @@ func item_2_activated() -> void:
 
 func item_3_activated() -> void:
 	pick_shop_item(2)
+
+func _on_skip() -> void:
+	if GD.State == "S":
+		match GD.ShopState:
+			"I":
+				GD.ShopState = "B"
+				Title.text = "BAITS"
+				Title.self_modulate = Color("00ffa3")
+			"B":
+				GD.enemies.append(GD.selected_enemy)
+				add_child(GI.Enemies[GD.selected_enemy]["Scene"].instantiate())
+				%SHOPUI.get_node("skip").visible = false
+				
+				for item in shopitems.get_children():
+					if item.name != "place":
+						item.queue_free()
+				
+				GD.selected_items = {} # add items latoor
+				endShop()
 
 # Board
 func setUpBoard() -> void:
@@ -551,8 +579,16 @@ func loadBoardFromSave() -> void:
 	board.clear()
 
 	minesPlaced = GD.minesPlaced
+	for enemy in GD.enemies:
+		var enemyDef: Dictionary = GI.Enemies[enemy]
+		var enemyScene: PackedScene = load(enemyDef["Path"])
+		if enemyScene == null:
+			continue
 
-	var expectedSize := GD.CELL_ROWS * GD.CELL_COLUMNS
+		var enemyInstance := enemyScene.instantiate()
+		add_child(enemyInstance)
+	
+	var expectedSize = GD.CELL_ROWS * GD.CELL_COLUMNS
 	while GD.revealedCells.size() < expectedSize:
 		GD.revealedCells.append(false)
 	while GD.flaggedCells.size() < expectedSize:
@@ -601,8 +637,8 @@ func atlasForValue(value: int) -> Vector2i:
 
 func repositionBoard() -> void:
 	var viewport_size := get_viewport_rect().size
-	var board_width := GD.CELL_ROWS * 64.0
-	var board_height := GD.CELL_COLUMNS * 64.0
+	var board_width = GD.CELL_ROWS * 64.0
+	var board_height = GD.CELL_COLUMNS * 64.0
 
 	board.position.x = (viewport_size.x - board_width) / 2.0
 	board.position.y = (viewport_size.y - board_height) / 2.0
@@ -612,7 +648,7 @@ func repositionBoard() -> void:
 	depth_label.text = "Depth: " + str(GD.depth)
 
 func isFlagged(cellCoords: Vector2i) -> bool:
-	return board.get_cell_atlas_coords(cellCoords) == Vector2i(1, 0)
+	return board.get_cell_atlas_coords(cellCoords) == Vector2i(1, 0) or board.get_cell_atlas_coords(cellCoords) == Vector2i(2, 0)
 
 func isRevealed(cellCoords: Vector2i) -> bool:
 	var atlas := board.get_cell_atlas_coords(cellCoords)

@@ -4,7 +4,8 @@ const SAVE_PATH := "user://savegame.save"
 
 var gameRound := 0
 var depth := 0
-var lives := 3 # In the future be 3
+var lives := 3
+var points := 0
 
 var CELL_ROWS := 5
 var CELL_COLUMNS := 5
@@ -18,7 +19,7 @@ var ShopState := "E"
 var enemy_items := []
 var shop_items := []
 var bait_items := []
-var selected_enemy := {}
+var selected_enemy := ""
 var selected_items := {}
 
 var minesPlaced = false
@@ -121,6 +122,7 @@ func resetData() -> void:
 	gameRound = 0
 	depth = 0
 	lives = 3
+	points = 0
 
 	currentCells = []
 	revealedCells = []

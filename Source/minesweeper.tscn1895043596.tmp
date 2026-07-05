@@ -1,0 +1,471 @@
+[gd_scene format=3 uid="uid://pk0en3c7pwui"]
+
+[ext_resource type="Shader" uid="uid://ciao7twdvvgq3" path="res://shaders/ripple.gdshader" id="1_o5st7"]
+[ext_resource type="Texture2D" uid="uid://82w767wdgab3" path="res://Assets/Images/asdkj.jpg" id="2_sxvcx"]
+[ext_resource type="Script" uid="uid://bng1nyt2o3t8h" path="res://Source/Scripts/GAME.gd" id="2_xrf8k"]
+[ext_resource type="Texture2D" uid="uid://cihx8ogt1qrmf" path="res://icon.svg" id="3_h640s"]
+[ext_resource type="AudioStream" uid="uid://bqciu4ek5410j" path="res://Assets/Audio/flag.wav" id="3_nlm7j"]
+[ext_resource type="AudioStream" uid="uid://56oxycwtxw50" path="res://Assets/Audio/reveal.wav" id="3_xrf8k"]
+[ext_resource type="AudioStream" uid="uid://by6powk40f65n" path="res://Assets/Audio/explosion.wav" id="6_kjjcx"]
+[ext_resource type="AudioStream" uid="uid://dgisuer44byc7" path="res://Assets/Audio/win.wav" id="8_sxvcx"]
+[ext_resource type="Texture2D" uid="uid://dmbkjmh2g4ypf" path="res://Assets/Images/BoxVignette.png" id="9_n1nwu"]
+[ext_resource type="Script" uid="uid://c5y3xebeonvut" path="res://Source/Scripts/-1life.gd" id="10_7s3r2"]
+[ext_resource type="Shader" uid="uid://cn5ykduq2uhp1" path="res://shaders/textimation.gdshader" id="11_8dtoh"]
+[ext_resource type="Script" uid="uid://c3jmdbsq81nsw" path="res://Source/UIManager.gd" id="11_wobx0"]
+[ext_resource type="Texture2D" uid="uid://chpuuar72my05" path="res://Assets/Images/Tiles.png" id="12_lycl2"]
+[ext_resource type="FontFile" uid="uid://dlvdd0jts0q5b" path="res://Assets/Misc/Boiled Pasta.ttf" id="12_s37xm"]
+[ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="12_vso7h"]
+[ext_resource type="Script" uid="uid://cowqy7l2yu0fj" path="res://Source/Scripts/DepthEffects.gd" id="14_vso7h"]
+[ext_resource type="Script" uid="uid://l2hih7fl74h4" path="res://Source/ShopUI.gd" id="16_kxm63"]
+[ext_resource type="FontFile" uid="uid://dv84er2r83r5b" path="res://Assets/Misc/Pixelout.ttf" id="17_p5wao"]
+[ext_resource type="Texture2D" uid="uid://c50d8j81evo34" path="res://Assets/Images/greatwhiteshork.png" id="18_7s3r2"]
+[ext_resource type="AudioStream" uid="uid://k0do0fa5b372" path="res://Assets/Audio/OceanHome.MP3" id="18_p5wao"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kjjcx"]
+shader = ExtResource("1_o5st7")
+shader_parameter/waterDistortionNoise = ExtResource("2_sxvcx")
+shader_parameter/waterColor = Color(0.117, 0.27, 0.58, 1)
+shader_parameter/colorCorection = 0.0999999977648
+shader_parameter/distortionForce = 0.034000001615
+shader_parameter/WDBrightness = 0.10000000149012
+shader_parameter/WDFreq = 0.60000000894071
+shader_parameter/WDSize = 1.0500000305474
+shader_parameter/WDSpeed = 10.15000013634598
+shader_parameter/tiling = Vector2(2, 2)
+shader_parameter/offSetSpeed = Vector2(0.1, 0.05)
+shader_parameter/randomTileOffset = true
+shader_parameter/tileOffsetAmount = 0.5
+shader_parameter/tileOffsetSeed = 1.7
+shader_parameter/tileTimeDesync = 1.0
+shader_parameter/backGroundDirX = 0.01000000373487999
+shader_parameter/backGroundDirY = 3.259879990946679e-09
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lml6s"]
+shader = ExtResource("11_8dtoh")
+shader_parameter/scale = Vector2(12, 12)
+shader_parameter/strength = 0.2
+shader_parameter/fps = 6.0
+shader_parameter/noise = ExtResource("12_vso7h")
+
+[sub_resource type="Gradient" id="Gradient_lycl2"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lml6s"]
+gradient = SubResource("Gradient_lycl2")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlm7j"]
+texture = ExtResource("12_lycl2")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_o5st7"]
+sources/0 = SubResource("TileSetAtlasSource_nlm7j")
+
+[sub_resource type="Gradient" id="Gradient_p5wao"]
+offsets = PackedFloat32Array(0, 0.7714286)
+colors = PackedColorArray(0, 0, 0.19215687, 0.5803922, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lml6s"]
+gradient = SubResource("Gradient_p5wao")
+
+[node name="Main" type="Node2D" unique_id=1723676746]
+z_index = -5
+script = ExtResource("2_xrf8k")
+
+[node name="Flashes" type="CanvasLayer" parent="." unique_id=1316698384]
+
+[node name="FlashRect" type="ColorRect" parent="Flashes" unique_id=1149745050]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0.23529412, 0)
+
+[node name="FlashRect2" type="ColorRect" parent="Flashes" unique_id=386326744]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.34509805, 1, 0.43529412, 0)
+
+[node name="WaterEffect" type="ColorRect" parent="." unique_id=884063565]
+z_index = 1
+material = SubResource("ShaderMaterial_kjjcx")
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(2, 2)
+pivot_offset = Vector2(960, 540)
+mouse_filter = 2
+
+[node name="Vignette" type="Sprite2D" parent="." unique_id=1003294584]
+modulate = Color(1, 1, 1, 0.39215687)
+position = Vector2(960, 540)
+scale = Vector2(1.25, 0.95)
+texture = ExtResource("9_n1nwu")
+
+[node name="UI" type="Control" parent="." unique_id=345076531]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("11_wobx0")
+
+[node name="depth" type="RichTextLabel" parent="UI" unique_id=1509534250]
+material = SubResource("ShaderMaterial_lml6s")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 95.0
+offset_bottom = 234.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("12_s37xm")
+theme_override_font_sizes/normal_font_size = 102
+text = "DEPTH:100m"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="timer" type="RichTextLabel" parent="UI" unique_id=1908110845]
+material = SubResource("ShaderMaterial_lml6s")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 50.0
+offset_right = 50.0
+offset_bottom = 99.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("12_s37xm")
+theme_override_font_sizes/normal_font_size = 51
+text = "0:00"
+vertical_alignment = 1
+
+[node name="timer2" type="RichTextLabel" parent="UI" unique_id=965269183]
+material = SubResource("ShaderMaterial_lml6s")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -50.0
+offset_right = -50.0
+offset_bottom = 99.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("12_s37xm")
+theme_override_font_sizes/normal_font_size = 51
+text = "⨀0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Items" type="HBoxContainer" parent="UI" unique_id=644763754]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 320.0
+offset_right = -320.0
+offset_bottom = 124.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Template" type="TextureRect" parent="UI/Items" unique_id=1459017828]
+visible = false
+layout_mode = 2
+texture = ExtResource("3_h640s")
+stretch_mode = 2
+
+[node name="Button" type="Button" parent="UI" unique_id=207163918]
+z_index = -5
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -361.0
+offset_top = -98.0
+offset_right = 39.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "RETURN TO SURFACE"
+
+[node name="Combo" type="RichTextLabel" parent="UI" unique_id=835286321]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -90.0
+offset_right = -340.0
+offset_bottom = 90.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset = Vector2(300, 90)
+theme_override_fonts/normal_font = ExtResource("12_s37xm")
+theme_override_font_sizes/normal_font_size = 64
+text = "Combo Lost"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Button2" type="Button" parent="UI" unique_id=1109312191]
+z_index = -5
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -361.0
+offset_top = -244.0
+offset_right = 39.0
+offset_bottom = -146.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "-1 Life"
+script = ExtResource("10_7s3r2")
+
+[node name="Health" type="HBoxContainer" parent="UI" unique_id=1467449635]
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="place" type="TextureRect" parent="UI/Health" unique_id=7727092]
+visible = false
+modulate = Color(1, 1, 1, 0.38431373)
+z_index = -15
+layout_mode = 2
+texture = SubResource("GradientTexture1D_lml6s")
+expand_mode = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=88183784]
+autostart = true
+
+[node name="Darkness" type="CanvasModulate" parent="." unique_id=103832947]
+script = ExtResource("14_vso7h")
+
+[node name="Minesweeper" type="Node2D" parent="." unique_id=588709273]
+
+[node name="big sweep" type="TileMapLayer" parent="Minesweeper" unique_id=1558490521]
+modulate = Color(1, 1, 1, 0)
+z_index = -1
+position = Vector2(960, 540)
+scale = Vector2(4, 4)
+tile_set = SubResource("TileSet_o5st7")
+
+[node name="ClickSound" type="AudioStreamPlayer2D" parent="Minesweeper/big sweep" unique_id=1402951411]
+stream = ExtResource("3_xrf8k")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
+
+[node name="FlagSound" type="AudioStreamPlayer2D" parent="Minesweeper/big sweep" unique_id=392821570]
+stream = ExtResource("3_nlm7j")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
+
+[node name="BombSound" type="AudioStreamPlayer2D" parent="Minesweeper/big sweep" unique_id=1412145877]
+stream = ExtResource("6_kjjcx")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
+
+[node name="WinSound" type="AudioStreamPlayer2D" parent="Minesweeper/big sweep" unique_id=1541183901]
+stream = ExtResource("8_sxvcx")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
+
+[node name="StoredMaps" type="Node2D" parent="Minesweeper" unique_id=98127650]
+
+[node name="Checkpoint" type="Node2D" parent="." unique_id=1716325646]
+visible = false
+
+[node name="SHOPUI" type="Control" parent="Checkpoint" unique_id=722899783]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+script = ExtResource("16_kxm63")
+
+[node name="Item2" type="TextureButton" parent="Checkpoint/SHOPUI" unique_id=123169201]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -274.0
+offset_right = 64.0
+offset_bottom = -146.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_h640s")
+
+[node name="Item1" type="TextureButton" parent="Checkpoint/SHOPUI" unique_id=1553084680]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = 136.0
+offset_right = -136.0
+offset_bottom = 264.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_h640s")
+
+[node name="Item3" type="TextureButton" parent="Checkpoint/SHOPUI" unique_id=1603218455]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 136.0
+offset_top = 136.0
+offset_right = 264.0
+offset_bottom = 264.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_h640s")
+
+[node name="Title" type="RichTextLabel" parent="Checkpoint/SHOPUI" unique_id=1610386663]
+clip_children = 2
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -80.0
+offset_right = 500.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("17_p5wao")
+theme_override_font_sizes/normal_font_size = 180
+text = "ENEMIES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Checkpoint/SHOPUI/Title" unique_id=450680327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 200.0
+offset_right = -800.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+texture = SubResource("GradientTexture2D_lml6s")
+
+[node name="holder" type="HBoxContainer" parent="Checkpoint/SHOPUI" unique_id=928966115]
+modulate = Color(1, 1, 1, 0.63529414)
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -150.0
+offset_right = 450.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+alignment = 1
+
+[node name="place" type="TextureRect" parent="Checkpoint/SHOPUI/holder" unique_id=1577362526]
+visible = false
+layout_mode = 2
+texture = ExtResource("18_7s3r2")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="skip" type="Button" parent="Checkpoint/SHOPUI" unique_id=1419719608]
+z_index = -5
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -147.0
+offset_right = 200.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 42
+text = "Skip"
+icon_alignment = 1
+
+[node name="Theme" type="AudioStreamPlayer" parent="." unique_id=1226246685]
+stream = ExtResource("18_p5wao")
+autoplay = true
+parameters/looping = true
+
+[node name="Cover" type="Polygon2D" parent="." unique_id=1403644621]
+visible = false
+z_index = 50
+position = Vector2(-493, -270)
+scale = Vector2(1.5, 1.5)
+color = Color(0.015686275, 0.015686275, 0.043137256, 1)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
+
+[connection signal="pressed" from="UI/Button" to="UI" method="_return_MainMenu"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Checkpoint/SHOPUI/Item2" to="." method="item_2_activated"]
+[connection signal="pressed" from="Checkpoint/SHOPUI/Item1" to="." method="item_1_activated"]
+[connection signal="pressed" from="Checkpoint/SHOPUI/Item3" to="." method="item_3_activated"]
+[connection signal="pressed" from="Checkpoint/SHOPUI/skip" to="." method="_on_skip"]

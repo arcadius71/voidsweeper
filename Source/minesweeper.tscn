@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://c5y3xebeonvut" path="res://Source/Scripts/-1life.gd" id="10_7s3r2"]
 [ext_resource type="Shader" uid="uid://cn5ykduq2uhp1" path="res://shaders/textimation.gdshader" id="11_8dtoh"]
 [ext_resource type="Script" uid="uid://c3jmdbsq81nsw" path="res://Source/UIManager.gd" id="11_wobx0"]
+[ext_resource type="Texture2D" uid="uid://chpuuar72my05" path="res://Assets/Images/Tiles.png" id="12_lycl2"]
 [ext_resource type="FontFile" uid="uid://dlvdd0jts0q5b" path="res://Assets/Misc/Boiled Pasta.ttf" id="12_s37xm"]
 [ext_resource type="Texture2D" uid="uid://c6vvm0vgm7nfl" path="res://Assets/Images/noise.jpg" id="12_vso7h"]
 [ext_resource type="Script" uid="uid://cowqy7l2yu0fj" path="res://Source/Scripts/DepthEffects.gd" id="14_vso7h"]
@@ -53,11 +54,8 @@ colors = PackedColorArray(1, 1, 1, 1)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_lml6s"]
 gradient = SubResource("Gradient_lycl2")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gcwbd"]
-load_path = "res://.godot/imported/Tiles.png-825b95a5145508fffe81ba0fc1c92c0b.ctex"
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlm7j"]
-texture = SubResource("CompressedTexture2D_gcwbd")
+texture = ExtResource("12_lycl2")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -160,6 +158,21 @@ grow_horizontal = 2
 theme_override_fonts/normal_font = ExtResource("12_s37xm")
 theme_override_font_sizes/normal_font_size = 51
 text = "0:00"
+vertical_alignment = 1
+
+[node name="timer2" type="RichTextLabel" parent="UI" unique_id=965269183]
+material = SubResource("ShaderMaterial_lml6s")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -50.0
+offset_right = -50.0
+offset_bottom = 99.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("12_s37xm")
+theme_override_font_sizes/normal_font_size = 51
+text = "⨀0"
+horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Items" type="HBoxContainer" parent="UI" unique_id=644763754]
@@ -419,6 +432,24 @@ texture = ExtResource("18_7s3r2")
 expand_mode = 3
 stretch_mode = 5
 
+[node name="skip" type="Button" parent="Checkpoint/SHOPUI" unique_id=1419719608]
+z_index = -5
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -147.0
+offset_right = 200.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 42
+text = "Skip"
+icon_alignment = 1
+
 [node name="Theme" type="AudioStreamPlayer" parent="." unique_id=1226246685]
 stream = ExtResource("18_p5wao")
 autoplay = true
@@ -437,3 +468,4 @@ polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
 [connection signal="pressed" from="Checkpoint/SHOPUI/Item2" to="." method="item_2_activated"]
 [connection signal="pressed" from="Checkpoint/SHOPUI/Item1" to="." method="item_1_activated"]
 [connection signal="pressed" from="Checkpoint/SHOPUI/Item3" to="." method="item_3_activated"]
+[connection signal="pressed" from="Checkpoint/SHOPUI/skip" to="." method="_on_skip"]
