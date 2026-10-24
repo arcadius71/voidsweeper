@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dnss04ktu7o1h"]
+
+[ext_resource type="Script" uid="uid://ds0wnce60wto6" path="res://Source/Scripts/Handlers/SoundManager.gd" id="1_8s0do"]
+[ext_resource type="AudioStream" uid="uid://56oxycwtxw50" path="res://Assets/Audio/reveal.wav" id="2_yjequ"]
+[ext_resource type="AudioStream" uid="uid://bqciu4ek5410j" path="res://Assets/Audio/flag.wav" id="3_hkcgi"]
+[ext_resource type="AudioStream" uid="uid://by6powk40f65n" path="res://Assets/Audio/explosion.wav" id="4_ie3hi"]
+[ext_resource type="AudioStream" uid="uid://dgisuer44byc7" path="res://Assets/Audio/win.wav" id="5_75b5a"]
+
+[node name="Sounds" type="Node" unique_id=1451516308]
+script = ExtResource("1_8s0do")
+
+[node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=1644834380]
+scale = Vector2(4, 4)
+stream = ExtResource("2_yjequ")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
+
+[node name="Flag" type="AudioStreamPlayer2D" parent="." unique_id=846110900]
+scale = Vector2(4, 4)
+stream = ExtResource("3_hkcgi")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
+
+[node name="Bomb" type="AudioStreamPlayer2D" parent="." unique_id=880129971]
+scale = Vector2(4, 4)
+stream = ExtResource("4_ie3hi")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0
+
+[node name="Win" type="AudioStreamPlayer2D" parent="." unique_id=1467305956]
+scale = Vector2(4, 4)
+stream = ExtResource("5_75b5a")
+attenuation = 0.0
+max_polyphony = 5
+panning_strength = 0.0

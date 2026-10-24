@@ -14,24 +14,19 @@ config/name="VoidSweeper"
 run/main_scene="uid://2dawdv7s4hvi"
 config/custom_user_dir_name="VoidSweeper"
 config/features=PackedStringArray("4.7", "Forward Plus")
-boot_splash/bg_color=Color(0.014, 0.014, 0.04, 0)
+boot_splash/bg_color=Color(0.042376466, 0.051857002, 0.07406556, 1)
 boot_splash/show_image=false
 config/icon="uid://b77fainof26da"
 boot_splash/minimum_display_time=100
 
 [autoload]
 
-GD="*uid://oatqkjdbr16c"
-GI="*uid://557n8tmvg7c8"
-GF="*uid://557n8tmvg7c8"
-g_settings="*uid://dignc1nhusnjm"
-Polygon2d="uid://d43w10jr085m"
-Cursor="uid://cog8pq4t0til4"
+GAME="*uid://6m2nlvltlr2x"
 
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
+window/size/viewport_width=960
+window/size/viewport_height=540
 window/size/mode=4
 window/size/transparent=true
 window/stretch/mode="canvas_items"
@@ -65,4 +60,4 @@ Reset={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
-viewport/transparent_background=true
+environment/defaults/default_clear_color=Color(0.11413493, 0.12571824, 0.15466917, 1)
