@@ -31,11 +31,10 @@ var localisation = {
 				title = "Metal Detector",
 				text = ["Upon opening a tile 25%", "percent chance to reveal", "neighbouring bomb tiles"],
 			},
-			
 			# will become bait when made
 			decrypt = { # short bonus and something that seems good but is bad
 				title = "Decryption Bait",
-				text = ["25% increase in board size", "50% increase in bomb count", "neighbouring bomb tiles"],
+				text = ["25% increase in board size", "50% increase in bomb count"],
 			},
 		},
 		enemy = {},
