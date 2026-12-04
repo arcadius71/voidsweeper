@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cwxtyttdnwnsx"]
+
+[ext_resource type="Texture2D" uid="uid://cpwyd42mikb1t" path="res://Assets/Images/UI/ItemFrame.png" id="1_tqeke"]
+[ext_resource type="Texture2D" uid="uid://b5a3jyl6k0kqr" path="res://Assets/Images/obj/Items/heavypole.png" id="3_pyd7p"]
+
+[sub_resource type="GDScript" id="GDScript_tqeke"]
+
+[node name="ObjectName" type="Control" unique_id=1426025939]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 64.0
+script = SubResource("GDScript_tqeke")
+
+[node name="ItemFrame" type="TextureRect" parent="." unique_id=210423535]
+z_index = -1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("1_tqeke")
+stretch_mode = 4
+
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=1958596954]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("3_pyd7p")
+expand_mode = 2
+stretch_mode = 5

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://2dawdv7s4hvi"]
 
 [ext_resource type="Script" uid="uid://b6flxrhngqdjk" path="res://Source/Scripts/Misc/main_menu.gd" id="1_pshii"]
-[ext_resource type="Texture2D" uid="uid://dsnxpiotm6uit" path="res://Assets/Images/thelogo.png" id="2_bsx0r"]
+[ext_resource type="Texture2D" uid="uid://dsnxpiotm6uit" path="res://Assets/Images/GameAssets/thelogo.png" id="2_bsx0r"]
 
 [sub_resource type="GDScript" id="GDScript_u6s1b"]
 script/source = "extends Sprite2D

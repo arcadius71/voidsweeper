@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://bqciu4ek5410j" path="res://Assets/Audio/flag.wav" id="3_hkcgi"]
 [ext_resource type="AudioStream" uid="uid://by6powk40f65n" path="res://Assets/Audio/explosion.wav" id="4_ie3hi"]
 [ext_resource type="AudioStream" uid="uid://dgisuer44byc7" path="res://Assets/Audio/win.wav" id="5_75b5a"]
+[ext_resource type="AudioStream" uid="uid://cmccbdqbphcn6" path="res://Assets/Audio/Objects/defuse.wav" id="6_g0ll3"]
 
 [node name="Sounds" type="Node" unique_id=1451516308]
 script = ExtResource("1_8s0do")
@@ -19,6 +20,7 @@ panning_strength = 0.0
 [node name="Flag" type="AudioStreamPlayer2D" parent="." unique_id=846110900]
 scale = Vector2(4, 4)
 stream = ExtResource("3_hkcgi")
+volume_db = -3.0
 attenuation = 0.0
 max_polyphony = 5
 panning_strength = 0.0
@@ -35,4 +37,10 @@ scale = Vector2(4, 4)
 stream = ExtResource("5_75b5a")
 attenuation = 0.0
 max_polyphony = 5
+panning_strength = 0.0
+
+[node name="objects" type="Node2D" parent="." unique_id=1747348343]
+
+[node name="defuse" type="AudioStreamPlayer2D" parent="objects" unique_id=1771094520]
+stream = ExtResource("6_g0ll3")
 panning_strength = 0.0

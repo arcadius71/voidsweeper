@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://cket3cckurao8"]
+
+[ext_resource type="FontFile" uid="uid://dqt5rkjbapkar" path="res://Assets/Fonts/GrapeSoda.ttf" id="1_xfg5r"]
+
+[resource]
+default_font = ExtResource("1_xfg5r")
+default_font_size = 16

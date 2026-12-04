@@ -22,6 +22,8 @@ boot_splash/minimum_display_time=100
 [autoload]
 
 GAME="*uid://6m2nlvltlr2x"
+localise="*uid://bpl4kc18mbo22"
+AudioMan="*uid://bo78x1t1h30m6"
 
 [display]
 
@@ -30,6 +32,10 @@ window/size/viewport_height=540
 window/size/mode=4
 window/size/transparent=true
 window/stretch/mode="canvas_items"
+
+[gui]
+
+theme/default_font_antialiasing=0
 
 [input]
 

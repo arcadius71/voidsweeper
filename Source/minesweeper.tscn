@@ -1,19 +1,25 @@
 [gd_scene format=3 uid="uid://pk0en3c7pwui"]
 
-[ext_resource type="Script" uid="uid://ck4jke470st0x" path="res://Source/Scripts/Handlers/RoundManager.gd" id="1_0y1bt"]
+[ext_resource type="Script" uid="uid://ck4jke470st0x" path="res://Source/Scripts/Handlers/RoundManager.gd" id="1_7s3r2"]
+[ext_resource type="PackedScene" uid="uid://dnss04ktu7o1h" path="res://Source/Scenes/SoundManager.tscn" id="2_lycl2"]
 [ext_resource type="Script" uid="uid://1wxvxxnmi8uh" path="res://Source/Scripts/Handlers/MinesweeperMain.gd" id="2_sxop5"]
-[ext_resource type="PackedScene" uid="uid://dnss04ktu7o1h" path="res://Source/Scenes/SoundManager.tscn" id="4_5kv0h"]
-[ext_resource type="Script" uid="uid://y1c0ou703gvr" path="res://Source/Scripts/Handlers/UIManager.gd" id="5_sxop5"]
-[ext_resource type="Texture2D" uid="uid://c0kehgxk0tdc2" path="res://Assets/Images/lives.png" id="6_1i1vq"]
-[ext_resource type="Texture2D" uid="uid://d113ovip52gwa" path="res://Assets/Images/Screen.png" id="7_1i1vq"]
-[ext_resource type="Shader" uid="uid://bsbqdy4uqf5j4" path="res://Source/AsciiShader.gdshader" id="8_n1nwu"]
+[ext_resource type="Script" uid="uid://b6cjc4cmglp0" path="res://Source/Scripts/Misc/ItemDef.gd" id="4_2otjt"]
+[ext_resource type="Script" uid="uid://p4erkb1xvut2" path="res://Source/Scripts/Misc/EnemyDef.gd" id="5_p5wao"]
+[ext_resource type="Script" uid="uid://y1c0ou703gvr" path="res://Source/Scripts/Handlers/UI-ish Handlers/UIManager.gd" id="5_sxop5"]
+[ext_resource type="Texture2D" uid="uid://c0kehgxk0tdc2" path="res://Assets/Images/UI/lives.png" id="6_1i1vq"]
+[ext_resource type="Texture2D" uid="uid://d113ovip52gwa" path="res://Assets/Images/UI/Screen.png" id="7_1i1vq"]
+[ext_resource type="Shader" uid="uid://bsbqdy4uqf5j4" path="res://Assets/Shaders/AsciiShader.gdshader" id="8_n1nwu"]
 [ext_resource type="FontFile" uid="uid://c8ywrgab1g3qp" path="res://Assets/Fonts/terminal 16 unicode.ttf" id="8_phyhi"]
-[ext_resource type="Script" uid="uid://7moek3mjhjfs" path="res://Source/SpecialLabel.gd" id="9_8dtoh"]
-[ext_resource type="Texture2D" uid="uid://dy7oc0g4s8sap" path="res://Assets/Images/archead.png" id="9_32ld8"]
-[ext_resource type="Texture2D" uid="uid://044vku218uhw" path="res://Assets/Images/ascii.png" id="9_phyhi"]
-[ext_resource type="Texture2D" uid="uid://bruwkhterx3nw" path="res://Assets/Images/skull.png" id="10_32ld8"]
-[ext_resource type="Texture2D" uid="uid://chpuuar72my05" path="res://Assets/Images/Tiles.png" id="12_lycl2"]
-[ext_resource type="Texture2D" uid="uid://ci53yk2rvxg8j" path="res://Assets/Images/Bomb.png" id="12_vso7h"]
+[ext_resource type="Shader" uid="uid://cq202d8qcg7mk" path="res://Assets/Shaders/CRT.gdshader" id="8_wobx0"]
+[ext_resource type="Texture2D" uid="uid://044vku218uhw" path="res://Assets/Images/UI/ascii.png" id="9_phyhi"]
+[ext_resource type="Texture2D" uid="uid://chpuuar72my05" path="res://Assets/Images/GameAssets/Tiles.png" id="12_lycl2"]
+[ext_resource type="Texture2D" uid="uid://ci53yk2rvxg8j" path="res://Assets/Images/GameAssets/Bomb.png" id="12_vso7h"]
+[ext_resource type="Texture2D" uid="uid://b5a3jyl6k0kqr" path="res://Assets/Images/obj/Items/heavypole.png" id="15_2otjt"]
+[ext_resource type="PackedScene" uid="uid://cwxtyttdnwnsx" path="res://Source/Scenes/UI/UIobject.tscn" id="16_kxm63"]
+[ext_resource type="Texture2D" uid="uid://mjptj7rujucu" path="res://Assets/Images/obj/Items/wirecutter.png" id="16_p5wao"]
+[ext_resource type="Theme" uid="uid://cket3cckurao8" path="res://Source/CoreText.tres" id="18_7s3r2"]
+[ext_resource type="Script" uid="uid://da6m8ypjx3ysu" path="res://Source/Scenes/UI/objectUI.gd" id="18_lycl2"]
+[ext_resource type="Script" uid="uid://cgk5rulx0h77v" path="res://Source/Scripts/Handlers/UI-ish Handlers/SimpleEffects.gd" id="19_7s3r2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlm7j"]
 texture = ExtResource("12_lycl2")
@@ -33,6 +39,16 @@ use_texture_padding = false
 3:2/0 = 0
 0:3/0 = 0
 1:3/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+3:5/0 = 0
+2:5/0 = 0
+3:4/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+0:4/0 = 0
+2:3/0 = 0
+3:3/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_o5st7"]
 tile_size = Vector2i(32, 32)
@@ -43,23 +59,45 @@ sources/0 = SubResource("TileSetAtlasSource_nlm7j")
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_lml6s"]
 gradient = SubResource("Gradient_sxop5")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kxm63"]
+shader = ExtResource("8_wobx0")
+shader_parameter/brightness = 1.0000000475
+shader_parameter/contrast = 1.0000000475
+shader_parameter/saturation = 1.0000000475
+shader_parameter/gamma = 1.53200006625023
+shader_parameter/curvature = 0.2000000095
+shader_parameter/corner_soften = 0.0
+shader_parameter/vignette = 1.0
+shader_parameter/scanline_strength = 1.4000000665
+shader_parameter/scanline_density = 1.15
+shader_parameter/interlace_strength = 0.0
+shader_parameter/mask_strength = 1.0
+shader_parameter/mask_scale = 4.0
+shader_parameter/chroma_offset_px = 1.200000057
+shader_parameter/luma_smear_px = 5.0000002375
+shader_parameter/jitter_px = 3.0000001425
+shader_parameter/wobble_px = 5.0000002375
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.10000000475
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 1.30000006175
+shader_parameter/glow_threshold = 0.250000011875
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_df12j"]
 shader = ExtResource("8_n1nwu")
 shader_parameter/ascii_tex = ExtResource("9_phyhi")
-shader_parameter/ascii_size = Vector2(8, 8)
+shader_parameter/ascii_size = Vector2(4, 4)
 shader_parameter/rect_size = Vector2(200, 200)
-shader_parameter/available_columns = 16
-shader_parameter/max_columns = 16
+shader_parameter/available_columns = 12
+shader_parameter/max_columns = 15
 shader_parameter/alpha_threshold = 0.0
 
 [node name="Main" type="Node2D" unique_id=1723676746]
 z_index = -5
-script = ExtResource("1_0y1bt")
+script = ExtResource("1_7s3r2")
 
-[node name="Minesweeper" type="TileMapLayer" parent="." unique_id=1558490521]
-z_index = -1
-tile_set = SubResource("TileSet_o5st7")
-script = ExtResource("2_sxop5")
+[node name="Sounds" parent="." unique_id=1451516308 instance=ExtResource("2_lycl2")]
 
 [node name="Flashes" type="CanvasLayer" parent="." unique_id=1003437940]
 layer = 10
@@ -74,7 +112,16 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0, 0.2347951, 0)
 
-[node name="Sounds" parent="." unique_id=1451516308 instance=ExtResource("4_5kv0h")]
+[node name="Minesweeper" type="TileMapLayer" parent="." unique_id=1558490521]
+z_index = -1
+tile_set = SubResource("TileSet_o5st7")
+script = ExtResource("2_sxop5")
+
+[node name="ItemLoader" type="Node" parent="." unique_id=655138198]
+script = ExtResource("4_2otjt")
+
+[node name="EnemyLoader" type="Node" parent="." unique_id=249070563]
+script = ExtResource("5_p5wao")
 
 [node name="HUD" type="Control" parent="." unique_id=265881656]
 z_index = 5
@@ -93,12 +140,12 @@ position = Vector2(16, 32)
 
 [node name="Template" type="Sprite2D" parent="HUD/Lives" unique_id=180797668]
 visible = false
-position = Vector2(16, 0)
 texture = ExtResource("6_1i1vq")
 hframes = 2
 
 [node name="EndUI" type="Control" parent="HUD" unique_id=1809403435]
 visible = false
+z_index = 15
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -127,18 +174,34 @@ offset_left = 36.0
 offset_top = 21.0
 offset_bottom = 67.0
 grow_horizontal = 2
+theme = ExtResource("18_7s3r2")
+theme_override_font_sizes/font_size = 24
 text = "ggs ez"
 
-[node name="Round" type="Label" parent="HUD/EndUI" unique_id=277098653]
+[node name="GAMERound" type="Label" parent="HUD/EndUI" unique_id=277098653]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 89.0
-offset_top = 122.0
-offset_right = -112.0
-offset_bottom = 168.0
+offset_left = 68.0
+offset_top = 110.0
+offset_right = -133.0
+offset_bottom = 156.0
 grow_horizontal = 2
+theme = ExtResource("18_7s3r2")
+theme_override_font_sizes/font_size = 24
 text = "Round Reached: "
+
+[node name="colon3" type="Label" parent="HUD/EndUI" unique_id=1834655569]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 260.0
+offset_right = -177.0
+offset_bottom = 306.0
+grow_horizontal = 2
+theme = ExtResource("18_7s3r2")
+text = ":3"
 
 [node name="Button" type="Button" parent="HUD/EndUI" unique_id=1117223337]
 layout_mode = 1
@@ -153,9 +216,12 @@ offset_right = -52.0
 offset_bottom = -47.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "Silly button to restart"
+text = "Silly button to restart
+"
 
 [node name="ShopUI" type="Control" parent="HUD" unique_id=1239547861]
+visible = false
+z_index = 10
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -170,8 +236,9 @@ grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
 
-[node name="TextureRect" type="TextureRect" parent="HUD/ShopUI" unique_id=254604561]
-z_index = -5
+[node name="Computer" type="TextureRect" parent="HUD/ShopUI" unique_id=254604561]
+modulate = Color(0.8378605, 0.8378605, 0.8378605, 1)
+z_index = 15
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -189,23 +256,66 @@ pivot_offset = Vector2(201, 182.5)
 mouse_filter = 0
 texture = ExtResource("7_1i1vq")
 
-[node name="Round" type="Label" parent="HUD/ShopUI" unique_id=1066164876]
+[node name="Background" type="ColorRect" parent="HUD/ShopUI" unique_id=1843774891]
+z_index = -1
+layout_mode = 0
+offset_left = 19.5
+offset_top = 58.5
+offset_right = 582.5
+offset_bottom = 509.5
+color = Color(0.06100855, 0.050708726, 0.106126174, 1)
+
+[node name="Bounds" type="Control" parent="HUD/ShopUI" unique_id=1556843730]
+material = SubResource("ShaderMaterial_kxm63")
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = 68.0
 offset_top = 105.0
 offset_right = -68.0
-offset_bottom = 121.0
+offset_bottom = -126.5
 grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CRT" type="Polygon2D" parent="HUD/ShopUI/Bounds" unique_id=1490416044]
+z_index = 5
+use_parent_material = true
+position = Vector2(-73.5, -107.5)
+color = Color(0, 0, 0, 0)
+polygon = PackedVector2Array(125, 64, 55, 95, 38, 137, 59, 480, 93, 512, 522, 511, 555, 482, 580, 141, 562, 94, 493, 64)
+
+[node name="Title" type="Label" parent="HUD/ShopUI/Bounds" unique_id=1066164876]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.5
+offset_top = 19.5
+offset_right = -1.5
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0)
 theme_override_fonts/font = ExtResource("8_phyhi")
 text = "Pick Your Poison"
-script = ExtResource("9_8dtoh")
-Glitch = true
-Unfinished = true
 
-[node name="Buttons" type="HBoxContainer" parent="HUD/ShopUI" unique_id=2143271685]
+[node name="Footer" type="Label" parent="HUD/ShopUI/Bounds" unique_id=896329693]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.5
+offset_top = 297.5
+offset_right = -1.5
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0)
+theme_override_fonts/font = ExtResource("8_phyhi")
+text = "Excellent choice!"
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/ShopUI/Bounds" unique_id=2143271685]
 custom_minimum_size = Vector2(150, 150)
 custom_maximum_size = Vector2(467, -1)
 propagate_maximum_size = false
@@ -214,11 +324,13 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_top = -64.25
+offset_bottom = 85.75
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Template" type="TextureButton" parent="HUD/ShopUI/Buttons" unique_id=712763410]
+[node name="Template" type="TextureButton" parent="HUD/ShopUI/Bounds/Buttons" unique_id=712763410]
 material = SubResource("ShaderMaterial_df12j")
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
@@ -229,26 +341,88 @@ texture_normal = ExtResource("12_vso7h")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Template2" type="TextureButton" parent="HUD/ShopUI/Buttons" unique_id=1561187618]
+[node name="Template2" type="TextureButton" parent="HUD/ShopUI/Bounds/Buttons" unique_id=1561187618]
 material = SubResource("ShaderMaterial_df12j")
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 0
 mouse_default_cursor_shape = 2
-texture_normal = ExtResource("9_32ld8")
+texture_normal = ExtResource("15_2otjt")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Template3" type="TextureButton" parent="HUD/ShopUI/Buttons" unique_id=1405530095]
+[node name="Template3" type="TextureButton" parent="HUD/ShopUI/Bounds/Buttons" unique_id=1405530095]
 material = SubResource("ShaderMaterial_df12j")
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 0
 mouse_default_cursor_shape = 2
-texture_normal = ExtResource("10_32ld8")
+texture_normal = ExtResource("16_p5wao")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="ObjectUI" type="HBoxContainer" parent="HUD" unique_id=1644415950]
+custom_minimum_size = Vector2(64, 64)
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 16.0
+offset_right = 160.0
+offset_bottom = 144.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Template" parent="HUD/ObjectUI" unique_id=1426025939 instance=ExtResource("16_kxm63")]
+visible = false
+layout_mode = 2
+script = ExtResource("18_lycl2")
+objID = ""
+objType = ""
+
+[node name="Label" type="Label" parent="HUD" unique_id=1914771763]
+layout_mode = 0
+offset_left = 785.0
+offset_top = 43.0
+offset_right = 974.0
+offset_bottom = 111.0
+theme = ExtResource("18_7s3r2")
+theme_override_font_sizes/font_size = 24
+text = "Round:"
+
+[node name="Effects" type="Control" parent="HUD" unique_id=1255380701]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("19_7s3r2")
+
+[node name="label" type="Label" parent="HUD/Effects" unique_id=1668465091]
+visible = false
+layout_mode = 0
+offset_right = 1.0
+offset_bottom = 15.0
+theme = ExtResource("18_7s3r2")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.50600004)
+theme_override_constants/outline_size = 8
+text = "mrrow :3"
+horizontal_alignment = 1
+
+[node name="image" type="Sprite2D" parent="HUD/Effects" unique_id=1600548472]
+visible = false
+
+[node name="description" type="Label" parent="HUD" unique_id=1634065247]
+visible = false
+custom_maximum_size = Vector2(192, -1)
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 64.0
+theme = ExtResource("18_7s3r2")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.5)
+theme_override_constants/outline_size = 8
+text = "Press 'R' to reveal surrounding bomb count of hovered tile"
 
 [connection signal="pressed" from="HUD/EndUI/Button" to="HUD" method="pressEnd"]

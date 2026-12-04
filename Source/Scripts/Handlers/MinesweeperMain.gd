@@ -1,9 +1,9 @@
 extends TileMapLayer
 
 @onready var GameNode = get_node("../")
-@onready var sfxManager = get_node("../Sounds")
+@onready var sfxManager = GameNode.get_node("Sounds")
 
-# example dictionary | {pos[x,y], type, state, ...} refer to getTileData() for more info
+# example dictionary | {pos[x,y], type, state, ...}
 @export var tileArray:Array
 var minesPlaced:bool
 var placedMines:int
@@ -53,6 +53,14 @@ var surroundingTiles = [
 	[0, -1], [0, 1],
 	[1, -1], [1, 0], [1, 1],
 ]
+
+func getSurround(tileData):
+	var tiles = []
+	for cell in surroundingTiles:
+		var tile = getTileData(Vector2i(tileData.pos[0]+cell[0], tileData.pos[1]+cell[1]))
+		if not tile: continue
+		tiles.append(tile)
+	return tiles
 
 func getMockBombs(tileData):
 	var bombs = 0
@@ -124,23 +132,32 @@ func ReBoard():
 	#Size
 
 
-# Tile Functions
+# Tile Functions	
 func BombDetonate(tileData): # Runs once a bomb is open
 	openTiles += 1
+	GAME.Events.append("explode")
 	
+	tileData.state = TileStates.exploded
 	set_cell(
 		Vector2i(tileData.pos[0], tileData.pos[1]), 
 		0, tileAtlas["bombExploded"]
 	)
-	sfxManager.PlaySound("Bomb")
-	tileData.state = TileStates.exploded
-	ReBoard()
-	GameNode.LifeLost()
+	GAME.GameCalculate("GAME", {
+		"boardLoss": true,
+		"explodedTile": tileData
+	})
+	if GAME.Events.has("explode"):
+		sfxManager.PlaySound("Bomb")
+		ReBoard()
+		GameNode.LifeLost()
+	for a in GAME.Events.count("explode"):
+		GAME.Events.erase("explode")
 
 func OpenClear(tileData):
 	openTiles += 1
-	var bombs = getSurroundBombs(tileData)
 	sfxManager.PlaySound("Click")
+	var bombs = getSurroundBombs(tileData)
+	
 	tileData.state = TileStates.open
 	
 	if openTiles <= 1:
@@ -171,13 +188,24 @@ func TileOpen(tileData): # Opens Tiles and ignores flagged, if already open near
 	
 	match tileData.state:
 		TileStates.close:
+			GAME.GameCalculate("GAME", {
+				"tileOpen": true,
+				"tileData": tileData
+			})
+			
 			match tileData.type:
 				TileTypes.bomb:
 					return BombDetonate(tileData)
 				TileTypes.clear or TileTypes.protected:
 					return OpenClear(tileData)
 			OpenClear(tileData)
+				
+			GAME.GameCalculate("GAME", {
+				"tileOpened": true,
+				"tileData": tileData
+			})
 		TileStates.open:
+			
 			if getMockBombs(tileData) == getSurroundBombs(tileData):
 				TileGroupOpen(tileData)
 
@@ -187,12 +215,18 @@ func TileFlag(tileData): # Flags Tiles and ignores already open
 	var flag = tileData.state == TileStates.close
 	if not flag and tileData.state != TileStates.flagged: return
 	
+			
 	var flagAtlas = "flagged" if flag else "close"
 	tileData.state = TileStates.flagged if flag else TileStates.close
 	set_cell(
 		Vector2i(tileData.pos[0], tileData.pos[1]), 
 		0, tileAtlas[flagAtlas]
 	)
+	sfxManager.PlaySound("Flag")
+	GAME.GameCalculate("GAME", {
+		"tileFlag": true,
+		"tileData": tileData
+	})
 		
 func TileInteract(button_index, tile): # Calls to TileOpen and TileFlag
 	var size = GAME.INFO.BoardSize
@@ -218,6 +252,9 @@ func isWin():
 	Win()
 	
 func Win():
+	GAME.GameCalculate("GAME", {
+		"boardWon": true,
+	})
 	GameNode.RoundWin()
 
 

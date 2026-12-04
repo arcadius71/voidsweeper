@@ -1,7 +1,7 @@
 extends Node
 
 func PlaySound(sfxname):
-	var node = get_node(sfxname)
+	var node = get_node(sfxname) if get_node(sfxname) else get_node("objects").get_node(sfxname)
 	if node:
 		node.play()
 
