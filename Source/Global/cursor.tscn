@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dtd65wdoomlco"]
+
+[ext_resource type="Texture2D" uid="uid://bmfbygbt3hnj" path="res://Assets/Images/GameAssets/cursor.png" id="1_858yb"]
+[ext_resource type="Script" uid="uid://bveqatn4qw563" path="res://Source/Scripts/Misc/Cursor.gd" id="2_f3tol"]
+
+[node name="Cursor" type="Sprite2D" unique_id=1749152412]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_858yb")
+script = ExtResource("2_f3tol")
