@@ -24,6 +24,7 @@ boot_splash/minimum_display_time=100
 GAME="*uid://6m2nlvltlr2x"
 localise="*uid://bpl4kc18mbo22"
 AudioMan="*uid://bo78x1t1h30m6"
+MusicPlayer="*uid://cmpsmxnxl4lsi"
 
 [display]
 
@@ -32,6 +33,7 @@ window/size/viewport_height=540
 window/size/mode=4
 window/size/transparent=true
 window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="uid://bmfbygbt3hnj"
 
 [gui]
 
@@ -157,6 +159,10 @@ Reset={
 )]
 }
 
+[layer_names]
+
+2d_physics/layer_2="Enemy"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -166,3 +172,5 @@ Reset={
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 environment/defaults/default_clear_color=Color(0.11413493, 0.12571824, 0.15466917, 1)
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true

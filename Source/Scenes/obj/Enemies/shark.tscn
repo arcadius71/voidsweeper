@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://32qy1at4v5th"]
+
+[ext_resource type="Script" uid="uid://bl5oimovris7d" path="res://Source/Scripts/Enemies/shark.gd" id="1_mr056"]
+[ext_resource type="Texture2D" uid="uid://dtbhjxwpikhg0" path="res://Assets/Images/obj/Enemies/shard.png" id="2_jhlkj"]
+[ext_resource type="Texture2D" uid="uid://btf0adei8t0ak" path="res://Assets/Images/GameAssets/dottedcircle.png" id="3_vwxi6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lml6s"]
+size = Vector2(110.25, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7rsb"]
+size = Vector2(110, 34)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jhlkj"]
+radius = 95.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lml6s"]
+radius = 95.0
+
+[node name="GreatWhite" type="StaticBody2D" unique_id=1656803888]
+script = ExtResource("1_mr056")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=461451459]
+scale = Vector2(2, 2)
+texture = ExtResource("2_jhlkj")
+
+[node name="anim" type="AnimationPlayer" parent="Sprite" unique_id=1812805362]
+
+[node name="Circle" type="Sprite2D" parent="." unique_id=837277271]
+texture = ExtResource("3_vwxi6")
+
+[node name="coll" type="CollisionShape2D" parent="." unique_id=1760665600]
+shape = SubResource("RectangleShape2D_lml6s")
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1298960550]
+z_index = 4096
+z_as_relative = false
+collision_layer = 3
+
+[node name="hurtbox" type="CollisionShape2D" parent="hurtbox" unique_id=1661232602]
+shape = SubResource("RectangleShape2D_y7rsb")
+debug_color = Color(0, 0.60038817, 0.70000815, 0.24700001)
+
+[node name="circlebox" type="Area2D" parent="." unique_id=1339806543]
+z_index = 4096
+z_as_relative = false
+collision_layer = 3
+
+[node name="hitbox" type="CollisionShape2D" parent="circlebox" unique_id=1127321038]
+shape = SubResource("CircleShape2D_jhlkj")
+debug_color = Color(0, 0.60038817, 0.70000815, 0.24700001)
+
+[node name="reach" type="Area2D" parent="." unique_id=2098840329]
+z_index = 4096
+z_as_relative = false
+collision_layer = 3
+
+[node name="hurtbox" type="CollisionShape2D" parent="reach" unique_id=2066708361]
+shape = SubResource("CircleShape2D_lml6s")
+debug_color = Color(0.8559276, 0.3245714, 0.45411357, 0.187)
+
+[connection signal="mouse_entered" from="circlebox" to="." method="_mouse_enter"]

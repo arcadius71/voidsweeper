@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://drk5vkx2drh1b"]
+
+[ext_resource type="Script" uid="uid://da6m8ypjx3ysu" path="res://Source/Scripts/Classes/objectUI.gd" id="1_hbsei"]
+[ext_resource type="Texture2D" uid="uid://cpwyd42mikb1t" path="res://Assets/Images/UI/ItemFrame.png" id="1_x6h6w"]
+[ext_resource type="Texture2D" uid="uid://b5a3jyl6k0kqr" path="res://Assets/Images/obj/Items/heavypole.png" id="2_a2jrl"]
+[ext_resource type="Theme" uid="uid://cket3cckurao8" path="res://Source/CoreText.tres" id="4_6q0fs"]
+
+[node name="Object" type="Button" unique_id=1540575706]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+offset_right = 32.0
+offset_bottom = 32.0
+script = ExtResource("1_hbsei")
+
+[node name="ItemFrame" type="TextureRect" parent="." unique_id=210423535]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_x6h6w")
+stretch_mode = 4
+
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=1958596954]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_a2jrl")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="." unique_id=1983532581]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 32.0
+offset_right = 40.0
+offset_bottom = 48.0
+grow_horizontal = 2
+theme = ExtResource("4_6q0fs")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.5019608)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 16
+text = "Lorem ipsum"
+horizontal_alignment = 1
+vertical_alignment = 1

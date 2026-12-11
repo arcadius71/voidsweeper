@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b8qygkcodekoh"]
+
+[ext_resource type="Script" uid="uid://d07ecxm0umpas" path="res://Source/nibbler.gd" id="1_0ebkt"]
+[ext_resource type="Texture2D" uid="uid://b0ehvrtlfu1rs" path="res://Assets/Images/placeholder.png" id="2_h0adm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lml6s"]
+
+[node name="nibbler" type="StaticBody2D" unique_id=1851851450]
+visible = false
+script = ExtResource("1_0ebkt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=222428975]
+shape = SubResource("RectangleShape2D_lml6s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=751156796]
+scale = Vector2(1.3, 0.8)
+texture = ExtResource("2_h0adm")

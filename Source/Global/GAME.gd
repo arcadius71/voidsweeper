@@ -6,6 +6,7 @@ var WindowSettings = {
 		'y': 540
 	}
 }
+var lang = "en_us"	# idk where to put this
 
 # Funny balatro reference
 const C = {
@@ -15,6 +16,7 @@ const C = {
 	GREEN = Color("3D8D3C"),
 	RED = Color("FF4242"),
 	
+	CYAN = Color("00b1eb"),
 	ARCANGLE = Color("81FFAD")
 }
 
@@ -41,7 +43,6 @@ var INFO = {}
 
 var Events = []
 	
-var lang = "en_us"
 	
 # Game objects
 func ImplementObject(obj:Dictionary):
@@ -58,6 +59,12 @@ func AddObject(objType, objID:String):
 					
 	INFO.Objects[obj.objType] = INFO.Objects[obj.objType] if INFO.Objects.has(obj.objType) else {}
 	INFO.Objects[obj.objType][obj.id] = obj
+	
+	# Initialise scene if exists, and add to tbl
+	if obj.has("scene") and get_node("../Main"):
+		var s:Node2D = obj.get("scene").instantiate()
+		get_node("../Main/Objects").add_child(s)
+	
 	GameCalculate("GAME", {"objAdd":true, "object":obj})
 
 func RemoveObject(objType, objID:String):
@@ -79,10 +86,10 @@ func RemoveObject(objType, objID:String):
 func getNewObject(objType, layer := 0):
 	if layer == 50: return
 	
-	var object = OBJECTS[objType]
-	if not object: return
+	var obj = OBJECTS[objType]
+	if not obj: return
 	
-	var randItem = object[object.keys()[randi_range(0,len(object)-1)]]
+	var randItem = obj[obj.keys()[randi_range(0,len(obj)-1)]]
 	if INFO.Objects.get(objType) and INFO.Objects.get(objType).get(randItem.id):
 		return getNewObject(objType, layer+1)
 	
@@ -91,14 +98,22 @@ func getNewObject(objType, layer := 0):
 # Calculations are ONLY for objects, not the actual minesweeper
 func GameCalculate(source:String, context:Dictionary): # e.g; game, {tileOpen: true, pos: {x=0,y=0}, type: clear}
 	for objType in INFO.Objects: # "item"
-		for object in INFO.Objects[objType]: # for object in {}
-			if INFO.Objects[objType][object].get("calculate"):
-				INFO.Objects[objType][object]["calculate"].call(INFO.Objects[objType][object], source, context) # i think this does thte check for me
+		for obj in INFO.Objects[objType]: # for object in {}
+			if INFO.Objects[objType][obj].has("calculate"):
+				INFO.Objects[objType][obj]["calculate"].call(INFO.Objects[objType][obj], source, context) # i think this does thte check for me
 	
-	
+
+enum dmgSources {
+	game,
+	enemy,
+}
 	
 # Game resetting and starting
 func HardReset():
+	Engine.time_scale = 1
+	if has_node("/root/Main"):
+		for obj:Node2D in get_node("/root/Main/Objects").get_children():
+			obj.queue_free()
 	INFO = {
 		Round = {
 			maxReached = 0,
@@ -108,10 +123,11 @@ func HardReset():
 			wonBoards = 0,
 			roundCount = 0
 		},
-		REALRound = 0,
-		GAMERound = 0,
+		state = states.game,
 		justDied = false,
+		
 		Lives = 3,
+		Shield = 0,
 		
 		BoardSize = [0,0],
 		BombCount = 0,
@@ -141,6 +157,7 @@ func LoadFromSave():	# eventually will check for a save, if it doesnt exist just
 
 func Reset():
 	var Round = INFO.Round.roundCount
+	INFO.Shield = 0
 	
 	var mod = INFO.Modifiers
 	var mapScale = mod.mapScaling
@@ -151,7 +168,7 @@ func Reset():
 	#set
 	INFO.BoardSize = [
 		randi_range(floor(5 + Round * .16), floor(5 + Round * .22)) * xmod,
-		randi_range(floor(5 + Round * .16), floor(5 + Round * .22)) * xmod,
+		randi_range(floor(5 + Round * .16), floor(5 + Round * .22)) * ymod,
 	]
 	#add
 	INFO.BoardSize = [
@@ -167,6 +184,8 @@ func Reset():
 	INFO.BombCount = randi_range(2 + Round * 0.4, 4 + Round * 0.4)
 	INFO.BombCount *= mod.bombScaling
 	INFO.BombCount += mod.bombCount
+	
+	
 
 func _ready():
 	HardReset()

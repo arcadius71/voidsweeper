@@ -35,7 +35,7 @@ var effectTypes = {
 }
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	for event in GAME.Events:
 		if event.effect and effectTypes.has(event.type):
 			effectTypes[event.type].call(event)

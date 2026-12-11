@@ -5,10 +5,13 @@ extends Node
 @onready var sfxManager 				= Game.get_node("Sounds")
 @onready var HUD: Control				= Game.get_node("HUD")
 
+@onready var placeholderImg				= load("res://Assets/Images/placeholder.png")
+
 func registerItem(id:String, Path:String, definition = {}):
+	var icon = load("res://Assets/Images/obj/Items/" + Path + ".png")
 	var itemTable = definition
 	definition["id"] 		= id
-	definition["icon"] 		= load("res://Assets/Images/obj/Items/" + Path + ".png")
+	definition["icon"] 		= icon if icon else placeholderImg
 	definition["objType"] 	= "item"
 	
 	# additionally req from EnemyDef can be used in the definition
@@ -19,7 +22,7 @@ func registerItem(id:String, Path:String, definition = {}):
 func _init():
 # Wirecutter
 	registerItem("wirecutter", "wirecutter", {
-		calculate = func(_self, source, context):	
+		calculate = func(_self, _source, context):	
 			if context.has('boardLoss'):
 				if randf() <= .3:
 					for a in GAME.Events.count("explode"):
@@ -29,7 +32,7 @@ func _init():
 
 # Solid pole
 	registerItem("solidpole", "heavypole", {
-		calculate = func(_self, source, context):	
+		calculate = func(_self, _source, context):	
 			if context.has('tileFlag'):
 				var tileData = context.tileData
 				if tileData.type != Minesweeper.TileTypes.bomb:
@@ -49,7 +52,7 @@ func _init():
 		
 		objectOpac = 1,
 			
-		calculate = func(_self, source, context):	
+		calculate = func(_self, _source, context):	
 			if context.has('keyPress'):
 				if _self.Uses >= _self.MaxUses: return
 				var event = context.inputEvent
@@ -81,7 +84,7 @@ func _init():
 
 # Lost Leg
 	registerItem("lostleg", "lostleg", {
-		calculate = func(_self, source, context):	
+		calculate = func(_self, _source, context):	
 			if context.has('tileOpened'):
 				for tile in Minesweeper.tileArray:
 					# check if is bomb and is closed
@@ -111,10 +114,16 @@ func _init():
 	registerItem("celery", "celery", {
 		addMod = func(_self, mod = 1):
 			GAME.INFO.Modifiers.timeScale += .15*mod
-			, 
-		calculate = func(_self, source, context):
+			,
+		calculate = func(_self, _source, context):
 			if context.has("boardWon"):
 				GAME.INFO.Round.roundCount += 1
+	})
+# Lilium protectionis | Lily of Protection
+	registerItem("protection", "protection", {
+		calculate = func(_self, _source, context):
+			if context.has("boardReset"):
+				GAME.INFO.Shield += 1
 	})
 	
 # Experimental Treatment
@@ -127,7 +136,7 @@ func _init():
 # metal detector
 	registerItem("metdet", "metdet", {
 		spritesheet = load("res://Assets/Images/TilesArt.png"),	
-		calculate = func(_self, source, context):
+		calculate = func(_self, _source, context):
 			if context.has("tileOpen") and randf() <= .25:
 				var bombs = []
 				for tile in Minesweeper.getSurround(context.tileData):
@@ -152,13 +161,13 @@ func _init():
 					})
 	})
 	
-# Lilium celeritatis | Lily of Speed
-	registerItem("decrypt", "decryptPlacehold", {
-		addMod = func(_self, mod):
-			GAME.INFO.Modifiers.mapScaling  += 0.25 * mod
-			GAME.INFO.Modifiers.bombScaling += 0.5 * mod
-			,
-	})
+# decryption bait I FUCKING HATE THIS PIECE OF SHIT
+	#registerItem("decrypt", "decryptPlacehold", {
+		#addMod = func(_self, mod):
+			#GAME.INFO.Modifiers.mapScaling  += 0.25 * mod
+			#GAME.INFO.Modifiers.bombScaling += 0.5 * mod
+			#,
+	#})
 	
 # Corrupted Clock		needs to b balanced i think
 	#registerItem("clock", "clock", {

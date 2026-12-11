@@ -16,16 +16,22 @@ script = SubResource("GDScript_tqeke")
 
 [node name="ItemFrame" type="TextureRect" parent="." unique_id=210423535]
 z_index = -1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 32.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_tqeke")
 stretch_mode = 4
 
 [node name="ItemIcon" type="TextureRect" parent="." unique_id=1958596954]
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 32.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_pyd7p")
 expand_mode = 2
 stretch_mode = 5

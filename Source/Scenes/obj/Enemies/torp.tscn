@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://boabxh6bxsbwq"]
+
+[ext_resource type="Script" uid="uid://y5js4hmhu1gh" path="res://Source/Scripts/Enemies/torpedo.gd" id="1_5h5tw"]
+[ext_resource type="Texture2D" uid="uid://dse78qjo4q8t7" path="res://Assets/Images/obj/Enemies/torpObj.png" id="2_5h5tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lml6s"]
+size = Vector2(135.25, 30.75)
+
+[node name="Torpedo" type="StaticBody2D" unique_id=1656803888]
+position = Vector2(11, -454)
+input_pickable = true
+script = ExtResource("1_5h5tw")
+
+[node name="coll" type="CollisionShape2D" parent="." unique_id=227219253]
+shape = SubResource("RectangleShape2D_lml6s")
+debug_color = Color(0, 0.60038817, 0.70000815, 0.24700001)
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=461451459]
+scale = Vector2(2, 2)
+texture = ExtResource("2_5h5tw")
+
+[node name="anim" type="AnimationPlayer" parent="Sprite" unique_id=1812805362]
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1616566623]
+z_index = 4096
+z_as_relative = false
+collision_layer = 3
+
+[node name="hurtbox" type="CollisionShape2D" parent="hurtbox" unique_id=1760665600]
+shape = SubResource("RectangleShape2D_lml6s")
+debug_color = Color(0, 0.60038817, 0.70000815, 0.24700001)

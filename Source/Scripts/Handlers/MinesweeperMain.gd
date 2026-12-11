@@ -128,8 +128,6 @@ func ReBoard():
 	
 	position.x = (WindowSize.x - boardSize.x * tilesize.x) / 2
 	position.y = (WindowSize.y - boardSize.y * tilesize.y) / 2
-	
-	#Size
 
 
 # Tile Functions	
@@ -259,11 +257,11 @@ func Win():
 
 
 # Build-in Functions
-func _input(InputEvent):
-	if InputEvent is InputEventMouseButton and InputEvent.pressed:
-		var Click = InputEvent.button_index == MouseButton.MOUSE_BUTTON_LEFT or InputEvent.button_index == MouseButton.MOUSE_BUTTON_RIGHT
-		var tile = local_to_map(to_local(InputEvent.position))
+func _unhandled_input(InputEv):
+	if InputEv is InputEventMouseButton and InputEv.pressed:
+		var Click = InputEv.button_index == MouseButton.MOUSE_BUTTON_LEFT or InputEv.button_index == MouseButton.MOUSE_BUTTON_RIGHT
+		var tile = local_to_map(to_local(InputEv.position))
 		if Click:
-			TileInteract(InputEvent.button_index, tile)
+			TileInteract(InputEv.button_index, tile)
 			
 	#elif InputEvent is InputEventAction and InputEvent.pressed and InputEventAction.new()

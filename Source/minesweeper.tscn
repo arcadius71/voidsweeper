@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dnss04ktu7o1h" path="res://Source/Scenes/SoundManager.tscn" id="2_lycl2"]
 [ext_resource type="Script" uid="uid://1wxvxxnmi8uh" path="res://Source/Scripts/Handlers/MinesweeperMain.gd" id="2_sxop5"]
 [ext_resource type="Script" uid="uid://b6cjc4cmglp0" path="res://Source/Scripts/Misc/ItemDef.gd" id="4_2otjt"]
+[ext_resource type="Script" uid="uid://dbfh5n5dbeq3g" path="res://Source/Scripts/Misc/EnemyHit.gd" id="5_ecatc"]
 [ext_resource type="Script" uid="uid://p4erkb1xvut2" path="res://Source/Scripts/Misc/EnemyDef.gd" id="5_p5wao"]
 [ext_resource type="Script" uid="uid://y1c0ou703gvr" path="res://Source/Scripts/Handlers/UI-ish Handlers/UIManager.gd" id="5_sxop5"]
 [ext_resource type="Texture2D" uid="uid://c0kehgxk0tdc2" path="res://Assets/Images/UI/lives.png" id="6_1i1vq"]
@@ -18,7 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://cwxtyttdnwnsx" path="res://Source/Scenes/UI/UIobject.tscn" id="16_kxm63"]
 [ext_resource type="Texture2D" uid="uid://mjptj7rujucu" path="res://Assets/Images/obj/Items/wirecutter.png" id="16_p5wao"]
 [ext_resource type="Theme" uid="uid://cket3cckurao8" path="res://Source/CoreText.tres" id="18_7s3r2"]
-[ext_resource type="Script" uid="uid://da6m8ypjx3ysu" path="res://Source/Scenes/UI/objectUI.gd" id="18_lycl2"]
+[ext_resource type="Script" uid="uid://xq1whp1hm3pf" path="res://Source/Scripts/Handlers/UI-ish Handlers/ShopHandler.gd" id="18_08u8p"]
+[ext_resource type="PackedScene" uid="uid://drk5vkx2drh1b" path="res://Source/Scenes/UI/Template/ShopObject.tscn" id="18_ecatc"]
+[ext_resource type="Script" uid="uid://da6m8ypjx3ysu" path="res://Source/Scripts/Classes/objectUI.gd" id="18_lycl2"]
 [ext_resource type="Script" uid="uid://cgk5rulx0h77v" path="res://Source/Scripts/Handlers/UI-ish Handlers/SimpleEffects.gd" id="19_7s3r2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlm7j"]
@@ -93,6 +96,9 @@ shader_parameter/available_columns = 12
 shader_parameter/max_columns = 15
 shader_parameter/alpha_threshold = 0.0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_omlk2"]
+load_path = "res://.godot/imported/ItemFrame.png-92d1d8e1165ea5ef47ba6026917f96af.ctex"
+
 [node name="Main" type="Node2D" unique_id=1723676746]
 z_index = -5
 script = ExtResource("1_7s3r2")
@@ -117,6 +123,25 @@ z_index = -1
 tile_set = SubResource("TileSet_o5st7")
 script = ExtResource("2_sxop5")
 
+[node name="buttonLeft" type="Button" parent="Minesweeper" unique_id=781188499]
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(1000, 1000)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="buttonRight" type="Button" parent="Minesweeper" unique_id=1319311114]
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(1000, 1000)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+button_mask = 3
+
 [node name="ItemLoader" type="Node" parent="." unique_id=655138198]
 script = ExtResource("4_2otjt")
 
@@ -133,17 +158,18 @@ offset_right = 960.0
 offset_bottom = 540.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("5_sxop5")
 
-[node name="Lives" type="Node2D" parent="HUD" unique_id=1812277740]
+[node name="lives" type="Node2D" parent="HUD" unique_id=1812277740]
 position = Vector2(16, 32)
 
-[node name="Template" type="Sprite2D" parent="HUD/Lives" unique_id=180797668]
+[node name="Template" type="Sprite2D" parent="HUD/lives" unique_id=180797668]
 visible = false
 texture = ExtResource("6_1i1vq")
 hframes = 2
 
-[node name="EndUI" type="Control" parent="HUD" unique_id=1809403435]
+[node name="end" type="Control" parent="HUD" unique_id=1809403435]
 visible = false
 z_index = 15
 layout_mode = 1
@@ -159,14 +185,15 @@ offset_bottom = 230.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
+offset_transform_visual_only = false
 
-[node name="Background" type="Sprite2D" parent="HUD/EndUI" unique_id=1645643236]
+[node name="Background" type="Sprite2D" parent="HUD/end" unique_id=1645643236]
 modulate = Color(0.46618086, 0.4661808, 0.4661808, 1)
 scale = Vector2(12, 7)
 texture = SubResource("GradientTexture2D_lml6s")
 centered = false
 
-[node name="Label" type="Label" parent="HUD/EndUI" unique_id=1299219843]
+[node name="Label" type="Label" parent="HUD/end" unique_id=1299219843]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -178,7 +205,7 @@ theme = ExtResource("18_7s3r2")
 theme_override_font_sizes/font_size = 24
 text = "ggs ez"
 
-[node name="GAMERound" type="Label" parent="HUD/EndUI" unique_id=277098653]
+[node name="GAMERound" type="Label" parent="HUD/end" unique_id=277098653]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -191,7 +218,7 @@ theme = ExtResource("18_7s3r2")
 theme_override_font_sizes/font_size = 24
 text = "Round Reached: "
 
-[node name="colon3" type="Label" parent="HUD/EndUI" unique_id=1834655569]
+[node name="colon3" type="Label" parent="HUD/end" unique_id=1834655569]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -203,7 +230,7 @@ grow_horizontal = 2
 theme = ExtResource("18_7s3r2")
 text = ":3"
 
-[node name="Button" type="Button" parent="HUD/EndUI" unique_id=1117223337]
+[node name="Button" type="Button" parent="HUD/end" unique_id=254019052]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -216,10 +243,11 @@ offset_right = -52.0
 offset_bottom = -47.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_default_cursor_shape = 2
 text = "Silly button to restart
 "
 
-[node name="ShopUI" type="Control" parent="HUD" unique_id=1239547861]
+[node name="Shopbutnot" type="Control" parent="HUD" unique_id=1239547861]
 visible = false
 z_index = 10
 layout_mode = 1
@@ -235,8 +263,10 @@ offset_bottom = 301.5
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1500)
+offset_transform_visual_only = false
 
-[node name="Computer" type="TextureRect" parent="HUD/ShopUI" unique_id=254604561]
+[node name="Computer" type="TextureRect" parent="HUD/Shopbutnot" unique_id=254604561]
 modulate = Color(0.8378605, 0.8378605, 0.8378605, 1)
 z_index = 15
 layout_mode = 1
@@ -256,7 +286,7 @@ pivot_offset = Vector2(201, 182.5)
 mouse_filter = 0
 texture = ExtResource("7_1i1vq")
 
-[node name="Background" type="ColorRect" parent="HUD/ShopUI" unique_id=1843774891]
+[node name="Background" type="ColorRect" parent="HUD/Shopbutnot" unique_id=1843774891]
 z_index = -1
 layout_mode = 0
 offset_left = 19.5
@@ -265,7 +295,7 @@ offset_right = 582.5
 offset_bottom = 509.5
 color = Color(0.06100855, 0.050708726, 0.106126174, 1)
 
-[node name="Bounds" type="Control" parent="HUD/ShopUI" unique_id=1556843730]
+[node name="Bounds" type="Control" parent="HUD/Shopbutnot" unique_id=1556843730]
 material = SubResource("ShaderMaterial_kxm63")
 layout_mode = 1
 anchors_preset = 15
@@ -278,14 +308,14 @@ offset_bottom = -126.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CRT" type="Polygon2D" parent="HUD/ShopUI/Bounds" unique_id=1490416044]
+[node name="CRT" type="Polygon2D" parent="HUD/Shopbutnot/Bounds" unique_id=1490416044]
 z_index = 5
 use_parent_material = true
 position = Vector2(-73.5, -107.5)
 color = Color(0, 0, 0, 0)
 polygon = PackedVector2Array(125, 64, 55, 95, 38, 137, 59, 480, 93, 512, 522, 511, 555, 482, 580, 141, 562, 94, 493, 64)
 
-[node name="Title" type="Label" parent="HUD/ShopUI/Bounds" unique_id=1066164876]
+[node name="Title" type="Label" parent="HUD/Shopbutnot/Bounds" unique_id=1066164876]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -300,7 +330,7 @@ pivot_offset_ratio = Vector2(0.5, 0)
 theme_override_fonts/font = ExtResource("8_phyhi")
 text = "Pick Your Poison"
 
-[node name="Footer" type="Label" parent="HUD/ShopUI/Bounds" unique_id=896329693]
+[node name="Footer" type="Label" parent="HUD/Shopbutnot/Bounds" unique_id=896329693]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -315,7 +345,7 @@ pivot_offset_ratio = Vector2(0.5, 0)
 theme_override_fonts/font = ExtResource("8_phyhi")
 text = "Excellent choice!"
 
-[node name="Buttons" type="HBoxContainer" parent="HUD/ShopUI/Bounds" unique_id=2143271685]
+[node name="Buttons" type="HBoxContainer" parent="HUD/Shopbutnot/Bounds" unique_id=2143271685]
 custom_minimum_size = Vector2(150, 150)
 custom_maximum_size = Vector2(467, -1)
 propagate_maximum_size = false
@@ -330,7 +360,7 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Template" type="TextureButton" parent="HUD/ShopUI/Bounds/Buttons" unique_id=712763410]
+[node name="Template" type="TextureButton" parent="HUD/Shopbutnot/Bounds/Buttons" unique_id=712763410]
 material = SubResource("ShaderMaterial_df12j")
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
@@ -341,7 +371,7 @@ texture_normal = ExtResource("12_vso7h")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Template2" type="TextureButton" parent="HUD/ShopUI/Bounds/Buttons" unique_id=1561187618]
+[node name="Template2" type="TextureButton" parent="HUD/Shopbutnot/Bounds/Buttons" unique_id=1561187618]
 material = SubResource("ShaderMaterial_df12j")
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
@@ -352,7 +382,7 @@ texture_normal = ExtResource("15_2otjt")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Template3" type="TextureButton" parent="HUD/ShopUI/Bounds/Buttons" unique_id=1405530095]
+[node name="Template3" type="TextureButton" parent="HUD/Shopbutnot/Bounds/Buttons" unique_id=1405530095]
 material = SubResource("ShaderMaterial_df12j")
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
@@ -363,7 +393,128 @@ texture_normal = ExtResource("16_p5wao")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="ObjectUI" type="HBoxContainer" parent="HUD" unique_id=1644415950]
+[node name="shop" type="Control" parent="HUD" unique_id=562308864]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("18_08u8p")
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/shop" unique_id=77853009]
+custom_minimum_size = Vector2(384, 64)
+custom_maximum_size = Vector2(384, 64)
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -75.0
+offset_right = 75.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="Object" parent="HUD/shop/Buttons" unique_id=1540575706 instance=ExtResource("18_ecatc")]
+layout_mode = 2
+
+[node name="Object2" parent="HUD/shop/Buttons" unique_id=1838092669 instance=ExtResource("18_ecatc")]
+layout_mode = 2
+
+[node name="Object3" parent="HUD/shop/Buttons" unique_id=110073740 instance=ExtResource("18_ecatc")]
+layout_mode = 2
+
+[node name="actions" type="HBoxContainer" parent="HUD/shop" unique_id=397701791]
+custom_minimum_size = Vector2(384, 32)
+custom_maximum_size = Vector2(384, 32)
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 34.0
+offset_right = 192.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="next" type="Button" parent="HUD/shop/actions" unique_id=680961968]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(96, 32)
+custom_maximum_size = Vector2(96, 32)
+propagate_maximum_size = true
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="HUD/shop/actions/next" unique_id=1396915162]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_omlk2")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Label" type="Label" parent="HUD/shop/actions/next" unique_id=1665516244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("18_7s3r2")
+text = "Next"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="reroll" type="Button" parent="HUD/shop/actions" unique_id=1761821439]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(96, 32)
+custom_maximum_size = Vector2(96, 32)
+propagate_maximum_size = true
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="HUD/shop/actions/reroll" unique_id=285028389]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_omlk2")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Label" type="Label" parent="HUD/shop/actions/reroll" unique_id=958299445]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("18_7s3r2")
+text = "Reroll"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="objs" type="HBoxContainer" parent="HUD" unique_id=1644415950]
 custom_minimum_size = Vector2(64, 64)
 propagate_maximum_size = false
 layout_mode = 1
@@ -375,9 +526,10 @@ offset_top = 16.0
 offset_right = 160.0
 offset_bottom = 144.0
 grow_horizontal = 2
+mouse_filter = 2
 alignment = 1
 
-[node name="Template" parent="HUD/ObjectUI" unique_id=1426025939 instance=ExtResource("16_kxm63")]
+[node name="Template" parent="HUD/objs" unique_id=1544952152 instance=ExtResource("16_kxm63")]
 visible = false
 layout_mode = 2
 script = ExtResource("18_lycl2")
@@ -394,13 +546,14 @@ theme = ExtResource("18_7s3r2")
 theme_override_font_sizes/font_size = 24
 text = "Round:"
 
-[node name="Effects" type="Control" parent="HUD" unique_id=1255380701]
+[node name="effects" type="Control" parent="HUD" unique_id=1255380701]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 script = ExtResource("19_7s3r2")
 
-[node name="label" type="Label" parent="HUD/Effects" unique_id=1668465091]
+[node name="label" type="Label" parent="HUD/effects" unique_id=1668465091]
 visible = false
 layout_mode = 0
 offset_right = 1.0
@@ -411,10 +564,10 @@ theme_override_constants/outline_size = 8
 text = "mrrow :3"
 horizontal_alignment = 1
 
-[node name="image" type="Sprite2D" parent="HUD/Effects" unique_id=1600548472]
+[node name="image" type="Sprite2D" parent="HUD/effects" unique_id=1600548472]
 visible = false
 
-[node name="description" type="Label" parent="HUD" unique_id=1634065247]
+[node name="descNode" type="Label" parent="HUD" unique_id=1634065247]
 visible = false
 custom_maximum_size = Vector2(192, -1)
 layout_mode = 0
@@ -425,4 +578,12 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0.5)
 theme_override_constants/outline_size = 8
 text = "Press 'R' to reveal surrounding bomb count of hovered tile"
 
-[connection signal="pressed" from="HUD/EndUI/Button" to="HUD" method="pressEnd"]
+[node name="Objects" type="Node" parent="." unique_id=1031219091]
+script = ExtResource("5_ecatc")
+
+[connection signal="pressed" from="Minesweeper/buttonLeft" to="Minesweeper" method="_ms_input_left"]
+[connection signal="pressed" from="Minesweeper/buttonRight" to="Minesweeper" method="_ms_input_right"]
+[connection signal="pressed" from="HUD/end/Button" to="HUD" method="pressEnd"]
+[connection signal="finish_part" from="HUD/shop" to="HUD/shop" method="_part_finish"]
+[connection signal="pressed" from="HUD/shop/actions/next" to="HUD/shop" method="_skip"]
+[connection signal="pressed" from="HUD/shop/actions/reroll" to="HUD/shop" method="_reroll"]
